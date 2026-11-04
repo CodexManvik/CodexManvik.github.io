@@ -71,7 +71,7 @@ const projects: Project[] = [
   {
     name: 'Deep Watermarking',
     tagline: 'DWT-CNN Invisible Image Watermarking',
-    description: 'First-authored, end-to-end differentiable encode-attack-decode CNN that embeds a 256-bit payload in the Haar DWT LL subband, with differentiable JPEG in a 6-attack simulator. Trained on 50K images to 37.3 dB PSNR, 0.97 SSIM and 3.2% BER, with 2.4–7x lower BER than a classical DWT baseline. Manuscript in preparation.',
+    description: 'End-to-end differentiable encode-attack-decode CNN that embeds a 256-bit payload in the Haar DWT LL subband, with differentiable JPEG in a 6-attack simulator. Trained on 50K images to 37.3 dB PSNR, 0.97 SSIM and 3.2% BER, with 2.4–7x lower BER than a classical DWT baseline.',
     tech: ['TensorFlow', 'Keras', 'OpenCV'],
     image: '/project-watermark.webp',
     imageAlt: 'Deep Watermarking: a CNN that hides a 256-bit payload invisibly inside images',

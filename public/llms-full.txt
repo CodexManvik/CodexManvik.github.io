@@ -85,7 +85,7 @@ Repository: https://github.com/CodexManvik/Aethel
 
 Repository: https://github.com/CodexManvik/Deep-Learning-Based-Watermarking
 
-- First-authored an end-to-end differentiable encode-attack-decode CNN embedding a 256-bit payload in the Haar DWT LL subband; 4.1M parameters, ~18 ms inference per image on an RTX 3050. Manuscript in preparation.
+- Built an end-to-end differentiable encode-attack-decode CNN embedding a 256-bit payload in the Haar DWT LL subband; 4.1M parameters, ~18 ms inference per image on an RTX 3050.
 - Made JPEG differentiable (straight-through DCT quantization) in a 6-attack simulator; trained on 50K mixed-domain images to 37.3 dB PSNR, 0.97 SSIM, 3.2% BER, with 2.4–7x lower BER than a classical DWT baseline.
 
 ### Agentic RAG for Distributed Content — LangGraph
