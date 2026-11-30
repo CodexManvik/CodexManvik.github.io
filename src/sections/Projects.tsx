@@ -62,10 +62,10 @@ const projects: Project[] = [
   {
     name: 'Discord Plugins',
     tagline: 'Open-Source BetterDiscord Plugins',
-    description: 'Seven small plugins for Discord favourites: GIF previews that load fast, categories, favourite videos, pictures and files, backups and local timestamps. Each ships as a single file, shares one picker row with the others and is tested on every push. Comes with a Game Boy-style website with a download and a page for each plugin.',
+    description: 'Sixteen small BetterDiscord plugins. The favourites family covers fast GIF previews, categories you can share as packs, favourite videos, pictures, files and texts, and backups; a toolbox adds media viewing, player controls and more. Each ships as a single file, with tests run on every push. Comes with a Game Boy-style website with a download and a page for each plugin.',
     tech: ['JavaScript', 'BetterDiscord', 'Astro', 'GitHub Actions'],
     image: '/project-discord.webp',
-    imageAlt: 'Discord Plugins: a Game Boy-style menu of seven BetterDiscord plugins',
+    imageAlt: 'Discord Plugins: a Game Boy-style menu of BetterDiscord plugins',
     github: 'https://github.com/CodexManvik/discord-plugins',
     demo: 'https://codexmanvik.github.io/discord-plugins/',
     color: 'rgb(var(--accent-text))',
