@@ -52,6 +52,7 @@ AI/ML engineer with three internships shipping LLM systems (local-LLM claims adj
 ### IntelliOps: Agentic AIOps Platform — Deloitte Capstone Programme 2026
 
 Repository: https://github.com/CodexManvik/intelliops
+Website: https://codexmanvik.github.io/intelliops/
 
 - Seven Python (FastAPI) microservices over Redis Streams and PostgreSQL, with a React operator console. Groups alert storms into incidents, ranks root causes and runs reversible remediation on Kubernetes with automatic rollback.
 - The LLM agent is limited to a closed set of remediation actions behind a fail-closed human-approval gate; playbooks graduate to automatic only after a record of verified fixes, and outcomes feed back as training data.

@@ -30,6 +30,7 @@ Contact: manvik.talwar@gmail.com · GitHub: https://github.com/CodexManvik · Li
 
 ## Key projects
 
+- [IntelliOps website](https://codexmanvik.github.io/intelliops/)
 - [IntelliOps](https://github.com/CodexManvik/intelliops): agentic AIOps platform, Deloitte Capstone Programme 2026 (seven FastAPI microservices, Redis Streams, PostgreSQL, Kubernetes, Grafana, Loki, Prometheus, React)
 - [Claims Auto-Adjudication Engine](https://github.com/CodexManvik/policy-automate): Niva Bupa internship, 7-gate deterministic pipeline plus LLM (llama.cpp or Groq), 77 tests
 - [Interview Mirror](https://interview-mirror-hy2n.vercel.app): live AI interview panel (technical, manager, HR) with resume-based questions, on-device body-language analysis and evidence-based scoring; built with Archit Badoni

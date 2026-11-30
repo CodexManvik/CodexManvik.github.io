@@ -25,6 +25,7 @@ const projects: Project[] = [
     image: '/project-intelliops.webp',
     imageAlt: 'IntelliOps: an agentic AIOps platform that condenses alert storms into a few incidents and learns from each fix',
     github: 'https://github.com/CodexManvik/intelliops',
+    demo: 'https://codexmanvik.github.io/intelliops/',
     color: 'rgb(var(--accent-text))',
   },
   {
