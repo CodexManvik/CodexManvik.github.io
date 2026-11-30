@@ -20,7 +20,7 @@ const jobs: Job[] = [
       'Built seven Python (FastAPI) microservices over Redis Streams and PostgreSQL, with a React operator console',
       'Limited the LLM agent to a closed set of remediation actions behind a fail-closed human-approval gate, with a full audit trail',
       'Made playbooks graduate to automatic only after a record of verified fixes, with every outcome fed back as training data',
-      'Built pluggable anomaly detectors and a seeded benchmark harness: the robust seasonal detector cuts the false-positive rate 7x (0.014 → 0.002), enforced in CI; 860+ tests',
+      'Built pluggable anomaly detectors and a seeded benchmark harness: online z-score, robust seasonal and isolation forest detectors compared on seeded streams in CI; 860+ tests',
     ],
   },
   {
