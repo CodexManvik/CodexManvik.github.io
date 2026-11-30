@@ -36,4 +36,5 @@ Contact: manvik.talwar@gmail.com · GitHub: https://github.com/CodexManvik · Li
 - [Agentic RAG for Distributed Content](https://github.com/CodexManvik/Agentic-Rag-for-Distributed-Content): LangGraph agent RAG pipeline with evaluation harness
 - [DWT-CNN Invisible Image Watermarking](https://github.com/CodexManvik/Deep-Learning-Based-Watermarking): differentiable encode-attack-decode CNN (TensorFlow)
 - [Aethel](https://github.com/CodexManvik/Aethel): local-first desktop AI agent, v2.0.0-beta.1 with a Windows installer (llama.cpp, FastAPI, Tauri, MCP, LanceDB)
+- [Discord Plugins](https://codexmanvik.github.io/discord-plugins/): seven open-source BetterDiscord plugins for Discord favourites, with their own website (JavaScript, Astro)
 - [FloatChat-AI](https://github.com/CodexManvik/FloatChat-AI): Smart India Hackathon 2025 national semi-finalist, NL-to-SQL and semantic search over Argo ocean data (438 floats, 3,891 profiles, 88,541 measurements)

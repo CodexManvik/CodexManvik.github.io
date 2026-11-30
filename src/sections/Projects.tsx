@@ -59,6 +59,17 @@ const projects: Project[] = [
     color: 'rgb(var(--accent-text))',
   },
   {
+    name: 'Discord Plugins',
+    tagline: 'Open-Source BetterDiscord Plugins',
+    description: 'Seven small plugins for Discord favourites: GIF previews that load fast, categories, favourite videos, pictures and files, backups and local timestamps. Each ships as a single file, shares one picker row with the others and is tested on every push. Comes with a Game Boy-style website with a download and a page for each plugin.',
+    tech: ['JavaScript', 'BetterDiscord', 'Astro', 'GitHub Actions'],
+    image: '/project-discord.webp',
+    imageAlt: 'Discord Plugins: a Game Boy-style menu of seven BetterDiscord plugins',
+    github: 'https://github.com/CodexManvik/discord-plugins',
+    demo: 'https://codexmanvik.github.io/discord-plugins/',
+    color: 'rgb(var(--accent-text))',
+  },
+  {
     name: 'Aura',
     tagline: 'Agentic RAG for Distributed Content',
     description: 'LangGraph agent pipeline (plan, retrieve, adequacy check, reformulate, synthesize, citation validation) over hybrid vector + BM25 retrieval that abstains instead of hallucinating when evidence is weak. Evaluated with Hit@k, MRR and citation precision: 0.690 Hit@k and 0.549 MRR on local models, blocking every prompt-injection test query.',

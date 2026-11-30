@@ -34,3 +34,4 @@ User-agent: CCBot
 Allow: /
 
 Sitemap: https://codexmanvik.github.io/sitemap.xml
+Sitemap: https://codexmanvik.github.io/discord-plugins/sitemap.xml
