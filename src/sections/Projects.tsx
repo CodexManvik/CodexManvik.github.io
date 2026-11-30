@@ -62,7 +62,7 @@ const projects: Project[] = [
   {
     name: 'Discord Plugins',
     tagline: 'Open-Source BetterDiscord Plugins',
-    description: 'Sixteen small BetterDiscord plugins. The favourites family covers fast GIF previews, categories you can share as packs, favourite videos, pictures, files and texts, and backups; a toolbox adds media viewing, player controls and more. Each ships as a single file, with tests run on every push. Comes with a Game Boy-style website with a download and a page for each plugin.',
+    description: 'Eighteen small BetterDiscord plugins, with a HomeBase screen that installs and manages them. The favourites family covers fast GIF previews, categories you can share as packs, favourite videos, pictures, files and texts, and backups; a toolbox adds media viewing, player controls and more. Each ships as a single file, with tests run on every push. Comes with a Game Boy-style website with a download and a page for each plugin.',
     tech: ['JavaScript', 'BetterDiscord', 'Astro', 'GitHub Actions'],
     image: '/project-discord.webp',
     imageAlt: 'Discord Plugins: a Game Boy-style menu of BetterDiscord plugins',
