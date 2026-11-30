@@ -28,7 +28,7 @@ AI/ML engineer with three internships shipping LLM systems (local-LLM claims adj
 
 - Built IntelliOps, an agentic AIOps platform: seven Python (FastAPI) microservices over Redis Streams and PostgreSQL with a React operator console, grouping alert storms into incidents, ranking root causes and running reversible remediation on Kubernetes with automatic rollback.
 - Limited the LLM agent to a closed set of remediation actions behind a fail-closed human-approval gate with a full audit trail; playbooks graduate to automatic only after a record of verified fixes, and every outcome feeds back as training data.
-- Built pluggable anomaly detectors and a seeded benchmark harness: the robust seasonal detector cuts the false-positive rate 7x (0.014 to 0.002), enforced in CI; 860+ tests.
+- Built pluggable anomaly detectors (online z-score, robust seasonal, isolation forest) and a seeded benchmark harness run in CI; 860+ tests.
 
 ### AI Engineering Intern — Niva Bupa Health Insurance (May 2026 – Jul 2026)
 
@@ -54,10 +54,11 @@ AI/ML engineer with three internships shipping LLM systems (local-LLM claims adj
 Repository: https://github.com/CodexManvik/intelliops
 Website: https://codexmanvik.github.io/intelliops/
 
-- Seven Python (FastAPI) microservices over Redis Streams and PostgreSQL, with a React operator console. Groups alert storms into incidents, ranks root causes and runs reversible remediation on Kubernetes with automatic rollback.
+- Seven Rust (Tokio, Axum) services over Redis Streams and PostgreSQL, with a React operator console. Groups alert storms into incidents, ranks root causes and runs reversible remediation on Kubernetes with automatic rollback.
 - The LLM agent is limited to a closed set of remediation actions behind a fail-closed human-approval gate; playbooks graduate to automatic only after a record of verified fixes, and outcomes feed back as training data.
-- Pluggable anomaly detectors (online z-score, robust median/MAD seasonal, trained Isolation Forest) with a seeded benchmark harness (docs/BENCHMARKS.md): the robust detector cuts the seasonal false-positive rate 7x (0.014 to 0.002), enforced in CI.
-- Grafana, Loki and Prometheus observability, a full audit trail and 860+ tests.
+- Pluggable anomaly detectors: online z-score, robust median/MAD seasonal and an isolation forest.
+- First written in Python and rebuilt in Rust against recordings of the original behaviour. Idle memory of the seven services fell from about 500 MiB to 111 MiB, and platform images from 495 MiB or more to under 60 MiB (the one carrying the embedding model is 219 MiB).
+- Grafana, Loki and Prometheus observability and a full audit trail.
 
 ### Claims Auto-Adjudication Engine — Niva Bupa internship
 

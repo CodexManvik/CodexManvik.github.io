@@ -95,9 +95,9 @@
         {
           "@type": "SoftwareSourceCode",
           "name": "IntelliOps: Agentic AIOps Platform",
-          "description": "Deloitte Capstone Programme 2026. Seven Python (FastAPI) microservices over Redis Streams and PostgreSQL with a React operator console. Groups alert storms into incidents, ranks root causes and runs reversible remediation on Kubernetes with automatic rollback; the LLM agent is limited to a closed set of remediation actions behind a fail-closed human-approval gate. The robust seasonal anomaly detector cuts the false-positive rate 7x (0.014 to 0.002) on a seeded benchmark enforced in CI. 860+ tests.",
+          "description": "Deloitte Capstone Programme 2026. Seven Rust (Tokio, Axum) services over Redis Streams and PostgreSQL, with a React operator console. It groups alert storms into incidents, ranks root causes and runs reversible remediation on Kubernetes with automatic rollback. The LLM agent is limited to a closed set of remediation actions behind a fail-closed human-approval gate, and playbooks graduate to automatic only after a record of successful real runs, with outcomes fed back as training data. First written in Python and rebuilt in Rust against recordings of the original behaviour: idle memory of the seven services fell from about 500 MiB to 111 MiB. Grafana, Loki and Prometheus observability and a full audit trail.",
           "codeRepository": "https://github.com/CodexManvik/intelliops",
-          "programmingLanguage": "Python",
+          "programmingLanguage": "Rust",
           "author": { "@id": "https://codexmanvik.github.io/#person" }
         },
         {

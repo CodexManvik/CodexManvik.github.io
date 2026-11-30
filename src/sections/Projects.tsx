@@ -20,8 +20,8 @@ const projects: Project[] = [
   {
     name: 'IntelliOps',
     tagline: 'Agentic AIOps Platform · Deloitte Capstone 2026',
-    description: 'Seven Python (FastAPI) microservices over Redis Streams and PostgreSQL, with a React operator console. It groups alert storms into incidents, ranks root causes and runs reversible remediation on Kubernetes with automatic rollback. The LLM agent is limited to a closed set of remediation actions behind a fail-closed human-approval gate, and playbooks graduate to automatic only after a record of verified fixes, with outcomes fed back as training data. Pluggable anomaly detectors run against a seeded benchmark: the robust seasonal detector cuts the false-positive rate 7x (0.014 → 0.002), enforced in CI. Grafana, Loki and Prometheus observability, a full audit trail and 860+ tests.',
-    tech: ['FastAPI', 'Redis Streams', 'PostgreSQL', 'Kubernetes', 'scikit-learn', 'Grafana', 'React'],
+    description: 'Seven Rust (Tokio, Axum) services over Redis Streams and PostgreSQL, with a React operator console. It groups alert storms into incidents, ranks root causes and runs reversible remediation on Kubernetes with automatic rollback. The LLM agent is limited to a closed set of remediation actions behind a fail-closed human-approval gate, and playbooks graduate to automatic only after a record of successful real runs, with outcomes fed back as training data. First written in Python and rebuilt in Rust against recordings of the original behaviour: idle memory of the seven services fell from about 500 MiB to 111 MiB. Grafana, Loki and Prometheus observability and a full audit trail.',
+    tech: ['Rust', 'Redis Streams', 'PostgreSQL', 'Kubernetes', 'Candle', 'Grafana', 'React'],
     image: '/project-intelliops.webp',
     imageAlt: 'IntelliOps: an agentic AIOps platform that condenses alert storms into a few incidents and learns from each fix',
     github: 'https://github.com/CodexManvik/intelliops',
