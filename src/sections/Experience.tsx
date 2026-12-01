@@ -17,7 +17,7 @@ const jobs: Job[] = [
     period: 'Aug 2026 – Sep 2026',
     summary: 'Built IntelliOps, an agentic AIOps platform that groups alert storms into incidents, ranks root causes and runs reversible remediation on Kubernetes with automatic rollback.',
     bullets: [
-      'Built seven Python (FastAPI) microservices over Redis Streams and PostgreSQL, with a React operator console',
+      'Built seven microservices over Redis Streams and PostgreSQL with a React operator console, first in Python and then rebuilt in Rust',
       'Limited the LLM agent to a closed set of remediation actions behind a fail-closed human-approval gate, with a full audit trail',
       'Made playbooks graduate to automatic only after a record of verified fixes, with every outcome fed back as training data',
       'Built pluggable anomaly detectors and a seeded benchmark harness: online z-score, robust seasonal and isolation forest detectors compared on seeded streams in CI; 860+ tests',

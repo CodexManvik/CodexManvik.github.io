@@ -51,7 +51,7 @@ const milestones: Milestone[] = [
   {
     year: 'Aug 2026',
     title: 'Deloitte Capstone Programme: IntelliOps',
-    description: 'Built IntelliOps, an agentic AIOps platform: seven FastAPI microservices that group alert storms into incidents, rank root causes and run reversible Kubernetes remediation behind a fail-closed human-approval gate.',
+    description: 'Built IntelliOps, an agentic AIOps platform: seven microservices (since rebuilt in Rust) that group alert storms into incidents, rank root causes and run reversible Kubernetes remediation behind a fail-closed human-approval gate.',
   },
 ];
 

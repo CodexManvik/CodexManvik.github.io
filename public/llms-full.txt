@@ -15,7 +15,7 @@ AI/ML engineer with three internships shipping LLM systems (local-LLM claims adj
 
 ## Technical skills
 
-- Languages: Python, SQL, TypeScript, JavaScript
+- Languages: Python, SQL, TypeScript, JavaScript, Rust
 - Generative AI: LLMs, RAG, Agentic AI, LangGraph, LangChain, Prompt Engineering, Tool Calling, MCP (Model Context Protocol), Embeddings, Vector Search, LLM Evaluation
 - ML & Deep Learning: PyTorch, TensorFlow, Keras, Hugging Face, scikit-learn, CNNs, Computer Vision, OpenCV, MediaPipe, NLP
 - LLM Inference: llama.cpp, Ollama, GBNF Constrained Decoding, Quantization (GGUF), Azure OpenAI, OpenAI API, faster-whisper
@@ -26,7 +26,7 @@ AI/ML engineer with three internships shipping LLM systems (local-LLM claims adj
 
 ### Capstone Engineer (IntelliOps) — Deloitte Capstone Programme (Aug 2026 – Sep 2026)
 
-- Built IntelliOps, an agentic AIOps platform: seven Python (FastAPI) microservices over Redis Streams and PostgreSQL with a React operator console, grouping alert storms into incidents, ranking root causes and running reversible remediation on Kubernetes with automatic rollback.
+- Built IntelliOps, an agentic AIOps platform: seven microservices (first Python, since rebuilt in Rust) over Redis Streams and PostgreSQL with a React operator console, grouping alert storms into incidents, ranking root causes and running reversible remediation on Kubernetes with automatic rollback.
 - Limited the LLM agent to a closed set of remediation actions behind a fail-closed human-approval gate with a full audit trail; playbooks graduate to automatic only after a record of verified fixes, and every outcome feeds back as training data.
 - Built pluggable anomaly detectors (online z-score, robust seasonal, isolation forest) and a seeded benchmark harness run in CI; 860+ tests.
 

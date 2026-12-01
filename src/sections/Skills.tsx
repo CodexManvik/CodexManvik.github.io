@@ -21,7 +21,7 @@ const skillGroups: SkillGroup[] = [
   },
   {
     category: 'Backend & Data',
-    items: ['Python', 'SQL', 'FastAPI', 'REST', 'WebSockets', 'Server-Sent Events', 'Pydantic', 'SQLAlchemy', 'PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'ChromaDB', 'LanceDB'],
+    items: ['Python', 'Rust', 'SQL', 'FastAPI', 'REST', 'WebSockets', 'Server-Sent Events', 'Pydantic', 'SQLAlchemy', 'PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'ChromaDB', 'LanceDB'],
   },
   {
     category: 'MLOps & Cloud',
