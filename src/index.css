@@ -120,6 +120,7 @@ h1{margin:0;font:900 clamp(5.5rem,24vw,23rem)/.82 var(--display);text-transform:
 .gag{display:none;min-height:clamp(5rem,12vw,9rem);align-items:center}
 .gag.armed,.gag.s1,.gag.s2{display:grid}
 .gag span{grid-area:1/1;font:900 clamp(2rem,6.5vw,6rem)/.95 var(--display);text-transform:uppercase;transition:opacity .6s var(--ease),transform .8s var(--ease),filter .6s var(--ease)}
+.gag span{opacity:0;transform:translateY(24px);filter:blur(10px)}
 .gag.armed span{opacity:0;transform:translateY(24px);filter:blur(10px)}
 .gag.s1 .g1,.gag.s2 .g2{opacity:1;transform:none;filter:none}
 .gag.s2 .g1{opacity:0;transform:translateY(-24px);filter:blur(10px)}
