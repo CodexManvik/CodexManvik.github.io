@@ -1,21 +1,24 @@
-import { Hero } from '../sections/Hero';
-import { Journey } from '../sections/Journey';
-import { Projects } from '../sections/Projects';
-import { Experience } from '../sections/Experience';
-import { Achievements } from '../sections/Achievements';
-import { Skills } from '../sections/Skills';
-import { Footer } from '../sections/Footer';
+import { useReveal, useSectionTheme } from "../hooks/motion";
+import { Footer } from "../components/Chrome";
+import { Contact } from "../sections/Contact";
+import { Experience } from "../sections/Experience";
+import { Hero } from "../sections/Hero";
+import { Skills } from "../sections/Skills";
+import { Work } from "../sections/Work";
 
 export function HomePage() {
+  useReveal("home");
+  useSectionTheme("home");
   return (
-    <main>
-      <Hero />
-      <Journey />
-      <Projects />
-      <Experience />
-      <Achievements />
-      <Skills />
+    <>
+      <main id="main">
+        <Hero />
+        <Work />
+        <Experience />
+        <Skills />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

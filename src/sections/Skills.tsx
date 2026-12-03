@@ -1,88 +1,95 @@
-import { useRef } from 'react';
-import { reveal, useReveal } from '../lib/reveal';
+import { useEffect, useRef, useState } from "react";
+import { P } from "../data/content";
+import { prefersReduced } from "../hooks/motion";
 
-interface SkillGroup {
-  category: string;
-  items: string[];
-}
+type Phase = "static" | "armed" | "s1" | "s2" | "done";
 
-const skillGroups: SkillGroup[] = [
-  {
-    category: 'Generative AI',
-    items: ['LLMs', 'RAG', 'Agentic AI', 'LangGraph', 'LangChain', 'Prompt Engineering', 'Tool Calling', 'MCP', 'Embeddings', 'Vector Search', 'LLM Evaluation'],
-  },
-  {
-    category: 'ML & Deep Learning',
-    items: ['PyTorch', 'TensorFlow', 'Keras', 'Hugging Face', 'scikit-learn', 'CNNs', 'Computer Vision', 'OpenCV', 'MediaPipe', 'NLP'],
-  },
-  {
-    category: 'LLM Inference',
-    items: ['llama.cpp', 'Ollama', 'GBNF Constrained Decoding', 'Quantization (GGUF)', 'Azure OpenAI', 'OpenAI API', 'faster-whisper'],
-  },
-  {
-    category: 'Backend & Data',
-    items: ['Python', 'Rust', 'SQL', 'FastAPI', 'REST', 'WebSockets', 'Server-Sent Events', 'Pydantic', 'SQLAlchemy', 'PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'ChromaDB', 'LanceDB'],
-  },
-  {
-    category: 'MLOps & Cloud',
-    items: ['Docker', 'Kubernetes', 'Prometheus', 'CI/CD', 'Git', 'Linux', 'pytest', 'Azure App Service', 'Azure Cognitive Search'],
-  },
-  {
-    category: 'Frontend',
-    items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS', 'Streamlit'],
-  },
-];
-
+/** Plays a short gag once when the section is reached, then shows the list. Everything is visible without JS or with reduced motion. */
 export function Skills() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLDivElement>(null);
-  const groupsRef = useRef<HTMLDivElement>(null);
+  const [phase, setPhase] = useState<Phase>("static");
+  const gag = useRef<HTMLDivElement>(null);
+  const timers = useRef<number[]>([]);
+  const played = useRef(false);
 
-  useReveal(sectionRef, () => {
-    if (!titleRef.current || !groupsRef.current) return;
-    reveal(titleRef.current.children, titleRef.current, { y: 40 }, { duration: 0.8, stagger: 0.1 });
-    reveal(groupsRef.current.querySelectorAll('.skill-group'), groupsRef.current, { y: 40 }, { duration: 0.5, stagger: 0.1 });
-  });
+  useEffect(() => {
+    if (prefersReduced() || !("IntersectionObserver" in window)) return;
+    setPhase("armed");
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting) || played.current) return;
+        played.current = true;
+        io.disconnect();
+        setPhase("s1");
+        timers.current.push(window.setTimeout(() => setPhase("s2"), 1900), window.setTimeout(() => setPhase("done"), 3600));
+      },
+      { threshold: 0.5 },
+    );
+    if (gag.current) io.observe(gag.current);
+    const t = timers.current;
+    return () => {
+      io.disconnect();
+      t.forEach(clearTimeout);
+    };
+  }, []);
+
+  const skip = () => {
+    played.current = true;
+    timers.current.forEach(clearTimeout);
+    setPhase("done");
+  };
+
+  const sk = P.skills;
+  const waiting = phase === "armed" || phase === "s1" || phase === "s2";
+  const [before, after] = sk["How I build"].split("Claude Code");
 
   return (
-    <section id="skills" ref={sectionRef} className="relative py-28 px-6 lg:px-12">
-      <div className="max-w-4xl mx-auto">
-        <div ref={titleRef} className="mb-14">
-          <p className="font-mono-data text-xs tracking-widest uppercase mb-4" style={{ color: 'rgb(var(--accent))' }}>
-            Technical Skills
-          </p>
-          <h2 className="font-display font-bold leading-tight" style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)' }}>
-            Tools & <span className="text-gradient">Technologies</span>
-          </h2>
-          <p className="mt-4 text-muted text-sm max-w-lg leading-relaxed">
-            The stack I reach for when building production AI systems. Always learning, always iterating.
+    <section className="s about" id="about" data-theme="panel" aria-labelledby="about-h">
+      <h2 id="about-h">Skills</h2>
+      <div ref={gag} className={"gag " + phase} aria-hidden="true" onClick={skip}>
+        <span className="g1">Do people actually read this section?</span>
+        <span className="g2">Damn. Alright, here you go.</span>
+      </div>
+      <div className={"skills" + (waiting ? " wait" : "")}>
+        <div className="grp lang-g">
+          <h3>Languages</h3>
+          <ul className="lang">
+            {sk.Languages.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="grp can-g">
+          <h3>What I can build</h3>
+          <ul className="can">
+            {sk["What I can build"].map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="grp build-g">
+          <h3>How I build</h3>
+          <p>
+            {before}
+            <strong>Claude Code</strong>
+            {after}
           </p>
         </div>
-
-        <div ref={groupsRef} className="space-y-8">
-          {skillGroups.map((group) => (
-            <div key={group.category} className="skill-group">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: 'rgb(var(--accent))' }} />
-                <h3 className="font-display font-bold text-xs text-[rgb(var(--fg))] uppercase tracking-wider">
-                  {group.category}
-                </h3>
-                <div className="flex-1 h-px bg-[rgba(var(--border),0.05)]" />
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="px-3.5 py-1.5 text-sm rounded-lg bg-[rgb(var(--bg-elevated))] border border-[rgba(var(--border),0.05)] text-muted hover:text-[rgb(var(--fg))] hover:border-[rgba(var(--border),0.12)] transition-all duration-300"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+        <div className="grp tools-g">
+          <h3>Tools I reach for most</h3>
+          <ul className="tools">
+            {sk["Tools I reach for most"].map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
         </div>
       </div>
+      <ul className="awards">
+        {P.awards.map((a) => (
+          <li key={a} className="rv">
+            {a}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

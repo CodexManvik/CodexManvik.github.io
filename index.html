@@ -12,7 +12,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" title="LLM-readable profile" href="/llms.txt" />
-    <meta name="theme-color" content="#c66e0f" />
+    <meta name="theme-color" content="#0e0e12" />
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Manvik Talwar" />
@@ -48,7 +48,7 @@
           "name": "Manvik Talwar — AI/ML Engineer",
           "isPartOf": { "@id": "https://codexmanvik.github.io/#website" },
           "mainEntity": { "@id": "https://codexmanvik.github.io/#person" },
-          "dateModified": "2026-10-29"
+          "dateModified": "2026-12-04"
         },
         {
           "@type": "Person",
@@ -77,14 +77,14 @@
             "@type": "Occupation",
             "name": "AI/ML Engineer",
             "occupationLocation": { "@type": "Country", "name": "India" },
-            "skills": "Python, Rust, LLMs, RAG, Agentic AI, LangGraph, LangChain, MCP, Tool Calling, LLM Evaluation, PyTorch, TensorFlow, Hugging Face, Computer Vision, NLP, llama.cpp, Ollama, GBNF constrained decoding, GGUF quantization, Azure OpenAI, FastAPI, PostgreSQL, Redis, ChromaDB, Docker, Kubernetes, Prometheus"
+            "skills": "Python, Rust, LLMs, RAG, Agentic AI, LangGraph, MCP, Tool Calling, LLM Evaluation, TensorFlow, Computer Vision, NLP, llama.cpp, Ollama, GBNF constrained decoding, GGUF quantization, Azure OpenAI, FastAPI, PostgreSQL, Redis, ChromaDB, Docker, Kubernetes, Prometheus"
           },
           "knowsAbout": [
             "Machine Learning", "Deep Learning", "Generative AI", "Large Language Models",
-            "Retrieval-Augmented Generation", "Agentic AI", "AI agents", "LangGraph", "LangChain",
+            "Retrieval-Augmented Generation", "Agentic AI", "AI agents", "LangGraph",
             "Model Context Protocol", "Prompt Engineering", "LLM Evaluation", "LLM Inference", "llama.cpp",
             "Constrained Decoding", "Quantization", "Computer Vision", "Natural Language Processing",
-            "AIOps", "MLOps", "Kubernetes", "FastAPI", "Python", "PyTorch", "TensorFlow", "Vector Search"
+            "AIOps", "MLOps", "Kubernetes", "FastAPI", "Python", "TensorFlow", "Vector Search"
           ],
           "sameAs": [
             "https://github.com/CodexManvik",
@@ -140,18 +140,25 @@
           "codeRepository": "https://github.com/CodexManvik/Deep-Learning-Based-Watermarking",
           "programmingLanguage": "Python",
           "author": { "@id": "https://codexmanvik.github.io/#person" }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "Discord plugins",
+          "description": "Eighteen open-source BetterDiscord plugins plus a HomeBase manager that installs them, with a Game Boy-style Astro website and a page per plugin. Mostly favourites improvements: fast GIF previews, shareable category packs, favourite videos, images, files and text, backups. GitHub Actions checks on every push.",
+          "codeRepository": "https://github.com/CodexManvik/discord-plugins",
+          "url": "https://codexmanvik.github.io/discord-plugins/",
+          "programmingLanguage": "JavaScript",
+          "author": { "@id": "https://codexmanvik.github.io/#person" }
         }
       ]
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-    <script>try{document.documentElement.classList.add(localStorage.getItem('theme')==='dark'?'dark':'light')}catch(e){}</script>
+    <link rel="preload" href="/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>document.documentElement.classList.add('js')</script>
   </head>
-  <body>
+  <body data-theme="night">
     <div id="root"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
