@@ -11,7 +11,7 @@ export function useReveal(dep: string) {
   useEffect(() => {
     const els = [...document.querySelectorAll<HTMLElement>(".rv")];
     if (!("IntersectionObserver" in window)) {
-      els.forEach((e) => e.classList.add("on"));
+      els.forEach((e) => e.setAttribute("data-on", ""));
       return;
     }
     document.documentElement.classList.add("rv-ready");
@@ -19,7 +19,7 @@ export function useReveal(dep: string) {
       (entries) =>
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            e.target.classList.add("on");
+            e.target.setAttribute("data-on", ""); /* attribute, not class: React rewrites className on re-render and would wipe it */
             io.unobserve(e.target);
           }
         }),

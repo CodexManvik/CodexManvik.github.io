@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export function Letterbox() {
   return (
@@ -12,12 +12,15 @@ export function Letterbox() {
 
 export function SiteNav() {
   const [away, setAway] = useState(false);
+  const { pathname } = useLocation();
+  const home = pathname === "/";
   useEffect(() => {
-    const onScroll = () => setAway(window.scrollY > window.innerHeight * 0.5);
+    // On the home page the badge stays over the hero; elsewhere it must clear the page's first line, so it leaves almost at once.
+    const onScroll = () => setAway(window.scrollY > (home ? window.innerHeight * 0.5 : 24));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [home]);
   return (
     <header className="top">
       <a href="/#top" className={"mark" + (away ? " away" : "")} aria-label="Manvik Talwar, back to top">
