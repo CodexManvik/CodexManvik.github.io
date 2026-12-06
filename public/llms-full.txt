@@ -1,6 +1,6 @@
 # Manvik Talwar: AI/ML Engineer
 
-> Final-year B.Tech CSE (AI & ML) student at Manipal University Jaipur (Aug 2023 to Aug 2027), based in India. Builds LLM systems: retrieval that cites its sources, agents that ask a human before acting, structured model output, local LLM inference, and the evaluation harnesses that show whether a change helped. Three internships and a Deloitte capstone completed. Looking for AI/ML engineering internships now (ideally converting to full-time) and full-time AI/ML or software engineering roles from 2027. No location limits.
+> Final-year B.Tech CSE (AI & ML) student at Manipal University Jaipur (Aug 2023 to Jul 2027), based in India. Builds LLM systems: retrieval that cites its sources, agents that ask a human before acting, structured model output, local LLM inference, and the evaluation harnesses that show whether a change helped. Three internships and a Deloitte capstone completed. Looking for AI/ML engineering internships now (ideally converting to full-time) and full-time AI/ML or software engineering roles from 2027. No location limits.
 
 ## Contact and links
 
@@ -94,7 +94,7 @@ How he works
 - Live site: https://codexmanvik.github.io/intelliops/
 - Stack: Rust (Tokio, Axum), Redis Streams, PostgreSQL, Kubernetes, React, Candle (embedding model), Grafana, Loki, Prometheus.
 - Seven services. The LLM agent can only choose from a closed set of remediation actions, and every action waits for human approval (fail-closed). Playbooks become automatic only after a record of successful real runs.
-- Python to Rust rebuild, checked against recorded behaviour of the original: idle memory of the seven services fell from about 500 MiB to 111 MiB; platform images from about 495 MiB to under 60 MiB (the one carrying the embedding model is 219 MiB). Event ingest throughput rose from under 2.7K to over 18K events/s, partly from batching.
+- Python to Rust rebuild, checked against recorded behaviour of the original: idle memory of the seven services fell from about 500 MiB to 111 MiB; most platform images from about 495 MiB to under 55 MiB (the one carrying the embedding model is 219 MiB). Event ingest throughput rose from under 2.7K to over 18K events/s, partly from batching.
 - On the benchmark's sustained-anomaly stream the robust detector finds more of the shift than the z-score detector (recall 0.53 against 0.41), but at a much higher false-alarm rate (0.063 against 0.001) and lower precision (0.48 against 0.98). A trade-off, not an upgrade. The benchmark exists so that a change that makes alerts worse gets caught in CI.
 - 61 Rust test functions, several of which replay thousands of recorded cases of the original Python behaviour (for example 2,500 gate cases and 3,015 pattern-match cases).
 
@@ -113,7 +113,7 @@ How he works
 - Repository: https://github.com/CodexManvik/Aethel
 - Stack: llama.cpp, FastAPI, Tauri, MCP, LanceDB.
 - Runs multi-step PC tasks through an MCP tool hub with permission manifests, approval gates and one-click rollback. Windows installer on GitHub Releases.
-- A task compiles into an LLM-free macro after three identical runs. A CPU-only decision model routes intent in about 0.2 s with 0.91 precision and recall on held-out labelled data. 790+ tests.
+- A task compiles into an LLM-free macro after three identical runs. A small CPU-only classifier separates actions from plain chat in about 0.2 s, with 0.91 precision and recall on held-out labelled data (a binary act-vs-chat decision, not full intent routing). 790+ tests.
 
 ### Invisible image watermarking: DWT-CNN (deep learning project)
 - Repository: https://github.com/CodexManvik/Deep-Learning-Based-Watermarking
@@ -148,7 +148,7 @@ How he works
 
 ## Education
 
-- B.Tech, Computer Science and Engineering (AI & ML), Manipal University Jaipur, Aug 2023 to Aug 2027.
+- B.Tech, Computer Science and Engineering (AI & ML), Manipal University Jaipur, Aug 2023 to Jul 2027.
 
 ## Awards and recognition
 

@@ -48,7 +48,7 @@ export const P: Profile = {
       "summary": "Groups alert storms into incidents, ranks likely root causes, and runs reversible fixes on Kubernetes with automatic rollback. The LLM agent can only pick from a closed set of actions, and every action waits for a human to approve it.",
       "facts": [
         "Seven Rust services over Redis Streams and PostgreSQL, with a React operator console",
-        "Rebuilt from Python to Rust: idle memory fell from about 500 MiB to 111 MiB, and the images shrank from 495 MiB to under 60 MiB",
+        "Rebuilt from Python to Rust: idle memory fell from about 500 MiB to 111 MiB, and the most images shrank from 495 MiB to under 55 MiB",
         "Three anomaly detectors, scored against a seeded benchmark so a change that makes alerts worse gets caught"
       ],
       "stack": [
@@ -108,7 +108,7 @@ export const P: Profile = {
       "context": "Personal project, v2.0.0-beta.1",
       "summary": "Runs multi-step tasks on your PC through an MCP tool hub with permission manifests, approval gates and one-click rollback. After three identical runs, a task compiles into a macro that no longer needs the LLM.",
       "facts": [
-        "Works out what you want in about 0.2 s on CPU alone, right 91% of the time on held-out examples",
+        "A small classifier on CPU alone tells actions from plain chat in about 0.2 s, with 0.91 precision and recall on held-out labelled examples",
         "Ships as a Windows installer on GitHub Releases",
         "Repeated tasks compile into macros that no longer call the LLM"
       ],
