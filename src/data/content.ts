@@ -48,7 +48,7 @@ export const P: Profile = {
       "summary": "Groups alert storms into incidents, ranks likely root causes, and runs reversible fixes on Kubernetes with automatic rollback. The LLM agent can only pick from a closed set of actions, and every action waits for a human to approve it.",
       "facts": [
         "Seven Rust services over Redis Streams and PostgreSQL, with a React operator console",
-        "Rebuilt from Python to Rust: idle memory fell from about 500 MiB to 111 MiB, and the most images shrank from 495 MiB to under 55 MiB",
+        "Rebuilt from Python to Rust: idle memory fell from about 500 MiB to 111 MiB, and the images shrank from 495 MiB to under 55 MiB",
         "Three anomaly detectors, scored against a seeded benchmark so a change that makes alerts worse gets caught"
       ],
       "stack": [
