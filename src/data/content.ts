@@ -183,7 +183,7 @@ export const P: Profile = {
     {
       "org": "PlexusCare",
       "role": "AI/ML engineer intern",
-      "when": "Oct 2026 to Dec 2026",
+      "when": "Sep 2026 to Dec 2026",
       "text": "Built and tested the document-to-claim pipeline for a pilot that helps a maternity hospital prepare insurance claims for a person to review and sign. Compared OCR approaches and tracked down failure cases."
     },
     {

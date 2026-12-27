@@ -90,7 +90,7 @@ How he works
 - Built pluggable anomaly detectors and a seeded benchmark harness that runs in CI.
 - First written in Python, then rebuilt in Rust against recordings of the original behaviour.
 
-### AI/ML Engineer Intern, PlexusCare (Oct 2026 to Dec 2026)
+### AI/ML Engineer Intern, PlexusCare (Sep 2026 to Dec 2026)
 
 - Built and tested the document-to-claim pipeline (Python, FastAPI, PaddleOCR) for a pilot that helps a maternity hospital prepare insurance claims for a person to review and sign.
 - Compared OCR approaches, tracked down failure cases and demoed progress to the founder.
