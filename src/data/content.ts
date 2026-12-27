@@ -32,7 +32,7 @@ export const P: Profile = {
   "role": "AI/ML engineer",
   "location": "India",
   "school": "B.Tech CSE (AI & ML), Manipal University Jaipur, 2023 to 2027",
-  "intro": "I build LLM systems: retrieval, agents, and the checks around them that make the output safe to rely on. I'm in my final year, with three internships behind me, and I'm looking for AI/ML internships now and full-time roles from 2027.",
+  "intro": "I build LLM systems: retrieval, agents, and the checks around them that make the output safe to rely on. I'm in my final year, with four internships behind me, and I'm looking for AI/ML internships now and full-time roles from 2027.",
   "short": "Final-year student building LLM systems with measured evaluation and a human in the loop.",
   "email": "manvik.talwar@gmail.com",
   "github": "https://github.com/CodexManvik",
@@ -105,7 +105,7 @@ export const P: Profile = {
       "id": "aethel",
       "title": "Aethel",
       "kind": "Local-first desktop AI agent",
-      "context": "Personal project, v2.0.0-beta.1",
+      "context": "Personal project, v2.0.0-beta.2",
       "summary": "Runs multi-step tasks on your PC through an MCP tool hub with permission manifests, approval gates and one-click rollback. After three identical runs, a task compiles into a macro that no longer needs the LLM.",
       "facts": [
         "A small classifier on CPU alone tells actions from plain chat in about 0.2 s, with 0.91 precision and recall on held-out labelled examples",
@@ -181,6 +181,12 @@ export const P: Profile = {
   ],
   "jobs": [
     {
+      "org": "PlexusCare",
+      "role": "AI/ML engineer intern",
+      "when": "Oct 2026 to Dec 2026",
+      "text": "Built and tested the document-to-claim pipeline for a pilot that helps a maternity hospital prepare insurance claims for a person to review and sign. Compared OCR approaches and tracked down failure cases."
+    },
+    {
       "org": "Deloitte Capstone Programme",
       "role": "Capstone engineer",
       "when": "Aug 2026 to Sep 2026",
@@ -253,7 +259,7 @@ export const P: Profile = {
   },
   "awards": [
     "Smart India Hackathon 2025, national semi-finalist (FloatChat-AI)",
-    "Student Excellence Award at Manipal University Jaipur, four times",
+    "Student Excellence Award at Manipal University Jaipur, five times",
     "Dell x GDG Ideathon finalist",
     "NPTEL topper in Deep Learning and in Design and Analysis of Algorithms"
   ]

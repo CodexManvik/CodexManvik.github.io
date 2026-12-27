@@ -1,6 +1,6 @@
 # Manvik Talwar: AI/ML Engineer
 
-> Final-year B.Tech CSE (AI & ML) student at Manipal University Jaipur (Aug 2023 to Jul 2027), based in India. Builds LLM systems: retrieval that cites its sources, agents that ask a human before acting, structured model output, local LLM inference, and the evaluation harnesses that show whether a change helped. Three internships and a Deloitte capstone completed. Looking for AI/ML engineering internships now (ideally converting to full-time) and full-time AI/ML or software engineering roles from 2027. No location limits.
+> Final-year B.Tech CSE (AI & ML) student at Manipal University Jaipur (Aug 2023 to Jul 2027), based in India. Builds LLM systems: retrieval that cites its sources, agents that ask a human before acting, structured model output, local LLM inference, and the evaluation harnesses that show whether a change helped. Four internships and a Deloitte capstone completed. Looking for AI/ML engineering internships now (ideally converting to full-time) and full-time AI/ML or software engineering roles from 2027. No location limits.
 
 ## Contact and links
 
@@ -73,6 +73,11 @@ How he works
 - Built pluggable anomaly detectors and a seeded benchmark harness that runs in CI.
 - First written in Python, then rebuilt in Rust against recordings of the original behaviour.
 
+### AI/ML Engineer Intern, PlexusCare (Oct 2026 to Dec 2026)
+
+- Built and tested the document-to-claim pipeline (Python, FastAPI, PaddleOCR) for a pilot that helps a maternity hospital prepare insurance claims for a person to review and sign.
+- Compared OCR approaches, tracked down failure cases and demoed progress to the founder.
+
 ### AI Engineering Intern, Niva Bupa Health Insurance (May 2026 to Jul 2026)
 - Built a claims auto-adjudication engine for the ReAssure 3.0 health policy: a 7-gate pipeline (policy, member, coverage, waiting period, exclusion, financial, state update) mixing deterministic rules with an LLM that runs locally (Gemma on llama.cpp) or through a cloud API (Groq).
 - Forced schema-valid JSON with GBNF grammar-constrained decoding. Built 4-tier confidence routing that sends uncertain claims to operations, clinical or senior-auditor review queues instead of forcing an automated verdict.
@@ -109,11 +114,11 @@ How he works
 - Three AI interviewers (technical, manager, HR) take turns, each with its own voice. Questions come from the candidate's resume and target job description. Body-language analysis runs on-device, so video never leaves the browser.
 - Scoring uses two LLM graders, a tie-break pass and a transcript evidence check, with fallbacks, timeouts and cooldowns. 950+ backend and 300+ frontend tests in CI.
 
-### Aethel: local-first desktop AI agent (personal project, v2.0.0-beta.1)
+### Aethel: local-first desktop AI agent (personal project, v2.0.0-beta.2)
 - Repository: https://github.com/CodexManvik/Aethel
 - Stack: llama.cpp, FastAPI, Tauri, MCP, LanceDB.
 - Runs multi-step PC tasks through an MCP tool hub with permission manifests, approval gates and one-click rollback. Windows installer on GitHub Releases.
-- A task compiles into an LLM-free macro after three identical runs. A small CPU-only classifier separates actions from plain chat in about 0.2 s, with 0.91 precision and recall on held-out labelled data (a binary act-vs-chat decision, not full intent routing). 790+ tests.
+- A task compiles into an LLM-free macro after three identical runs. A small CPU-only classifier separates actions from plain chat in about 0.2 s, with 0.91 precision and recall on held-out labelled data (a binary act-vs-chat decision, not full intent routing). 1,000+ tests.
 
 ### Invisible image watermarking: DWT-CNN (deep learning project)
 - Repository: https://github.com/CodexManvik/Deep-Learning-Based-Watermarking
@@ -153,7 +158,7 @@ How he works
 ## Awards and recognition
 
 - Smart India Hackathon 2025, national semi-finalist (FloatChat-AI).
-- Student Excellence Award at Manipal University Jaipur, four times.
+- Student Excellence Award at Manipal University Jaipur, five times.
 - Dell x GDG Ideathon finalist.
 - NPTEL topper in two courses: Deep Learning, and Design and Analysis of Algorithms.
 
