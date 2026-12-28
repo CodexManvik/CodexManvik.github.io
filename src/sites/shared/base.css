@@ -1,0 +1,30 @@
+/* Plumbing every demo needs. Nothing here decides how a site looks. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p,dl,dd,ul,ol,figure,blockquote,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+h2:focus{outline:none}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:.5rem;z-index:99;background:#fff;color:#000;padding:.6rem 1rem}
+.skip:focus{left:.5rem}
+.linkish{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:inherit}
+.modal{border:0;padding:0;max-width:none;max-height:none;color:inherit;overscroll-behavior:contain}
+.modal::backdrop{overflow:hidden;overscroll-behavior:contain}
+.toast{position:fixed;inset:auto auto 1.5rem 50%;translate:-50% 0;margin:0;border:0;max-width:min(30rem,calc(100vw - 2rem));width:max-content;padding:.8rem 1.2rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:90}
+.toast.on{opacity:1}
+.toast:empty{display:none}
+.demo-note{display:flex;gap:.8rem;align-items:center;justify-content:center;font-size:.875rem;line-height:1.35;padding:.2rem .5rem .2rem 1rem}
+.demo-note p{flex:0 1 auto}
+.demo-note a{color:inherit;font-weight:600;white-space:nowrap;display:inline-block;padding:.3rem 0}
+.demo-note button{flex:none;background:none;border:0;color:inherit;width:2.75rem;height:2.4rem;display:grid;place-items:center}
+.note-off .demo-note{display:none}
+.field{display:grid;gap:.3rem;align-content:start}
+.field-error:empty{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

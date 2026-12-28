@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import { Letterbox, SiteNav } from "./components/Chrome";
 import { CertificationsPage } from "./pages/CertificationsPage";
 import { HomePage } from "./pages/HomePage";
+import { IndiaRoute } from "./pages/IndiaRoute";
 import { ServicesRoute } from "./pages/ServicesRoute";
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/certifications" element={<CertificationsPage />} />
         <Route path="/services" element={<ServicesRoute />} />
+        <Route path="/services/india" element={<IndiaRoute />} />
         <Route path="*" element={<HomePage />} />
       </Routes>
     </>

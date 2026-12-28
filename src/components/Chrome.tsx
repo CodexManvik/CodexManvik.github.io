@@ -14,7 +14,8 @@ export function SiteNav() {
   const [away, setAway] = useState(false);
   const { pathname } = useLocation();
   const home = pathname === "/";
-  const services = /^\/services\/?$/.test(pathname);
+  const india = /^\/services\/india\/?$/.test(pathname);
+  const services = /^\/services(\/india)?\/?$/.test(pathname);
   useEffect(() => {
     // On the home page the badge stays over the hero; elsewhere it must clear the page's first line, so it leaves almost at once.
     const onScroll = () => setAway(window.scrollY > (home ? window.innerHeight * 0.5 : 24));
@@ -29,7 +30,7 @@ export function SiteNav() {
       </a>
       <nav aria-label="Sections">
         <a href="/#work">Projects</a>
-        <a href="/services/" className="keep" aria-current={services ? "page" : undefined}>
+        <a href={india ? "/services/india/" : "/services/"} className="keep" aria-current={services ? "page" : undefined}>
           Services
         </a>
         <a href="/#path">Experience</a>
@@ -45,6 +46,7 @@ export function Footer() {
     <footer className="foot">
       <span>Manvik Talwar, 2026</span>
       <a href="/services/">Services</a>
+      <a href="/services/india/">For Indian businesses</a>
       <Link to="/certifications/">All certifications</Link>
     </footer>
   );

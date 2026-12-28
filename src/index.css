@@ -105,6 +105,8 @@ h1{margin:0;font:900 clamp(5.5rem,24vw,23rem)/.82 var(--display);text-transform:
 .rv-ready .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv-ready .rv[data-on]{opacity:1;transform:none}
 
+/* three buttons in a row would squeeze the intro */
+@media (min-width:821px) and (max-width:1200px){.hero .cta{max-width:16.5rem}}
 @media (max-width:820px){
   .top nav a:nth-child(n+2):not(:last-child):not(.keep){display:none}
   .hero-foot{grid-template-columns:1fr;gap:1rem}

@@ -53,6 +53,10 @@ export function Hero() {
           <a className="pill ghost" href={P.resume}>
             Resume
           </a>
+          {/* Visitors in India are sent on to /services/india/ by scripts/region.js. */}
+          <a className="pill ghost" href="/services/">
+            Hire me for a project
+          </a>
         </p>
       </div>
     </section>

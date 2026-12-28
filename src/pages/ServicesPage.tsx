@@ -8,8 +8,10 @@ import { Demos } from "../sections/services/Demos";
 import { Faq, Proof, Reel } from "../sections/services/Details";
 import { ServicesHero } from "../sections/services/Hero";
 import { PriceList } from "../sections/services/PriceList";
+import { Websites } from "../sections/services/Websites";
 import { StickyBook } from "../sections/services/StickyBook";
 import "../services.css";
+import "../india.css";
 
 export function ServicesPage() {
   const [service, setService] = useState("");
@@ -22,6 +24,7 @@ export function ServicesPage() {
         <ServicesHero onDemo={setDemo} />
         <PriceList onQuote={setService} onDemo={setDemo} />
         <Demos demo={demo} onDemo={setDemo} />
+        <Websites onQuote={() => setService("")} />
         <Cases onQuote={setService} />
         <Reel />
         <Proof />

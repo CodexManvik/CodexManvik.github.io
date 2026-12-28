@@ -1,0 +1,77 @@
+Photos on the demo sites come from Unsplash and are used under the Unsplash License (https://unsplash.com/license).
+They were cropped, resized and compressed. The people shown have no connection to these fictional businesses.
+
+Ivory Dental Studio
+  hero: Sum Sum, https://unsplash.com/photos/Vx71zsOqtSU
+  waiting: Amy Vosters, https://unsplash.com/photos/pxOQ-P97sA8
+  corridor: Caroline Badran, https://unsplash.com/photos/jH05wxjmAWE
+  room: Benyamin Bohlouli, https://unsplash.com/photos/e7MJLM5VGjY
+  garden-room: Jose Vazquez, https://unsplash.com/photos/4SUyx4KQ5Ik
+  reception: Aalo Lens, https://unsplash.com/photos/tUcVQwXsNck
+  chair: Katarzyna Zygnerska, https://unsplash.com/photos/44jaETSVX2I
+  consult: TDG Philippines, https://unsplash.com/photos/Bg81yWKZlMg
+  xray: Caroline LM, https://unsplash.com/photos/-m-4tYmtLlI
+  smile: Lesly Juarez, https://unsplash.com/photos/1AhGNGKuhR0
+  grin: Kamal Hoseinianzade, https://unsplash.com/photos/RCQnbyQsnUg
+  implant: Katarzyna Zygnerska, https://unsplash.com/photos/eHwRLpfHSKY
+  model: TDG Philippines, https://unsplash.com/photos/LOgBp87WzIk
+  scan: Quang Tri NGUYEN, https://unsplash.com/photos/VckdJzo7ig0
+  tools: Katarzyna Zygnerska, https://unsplash.com/photos/98eodnv1abo
+  retainer: Candid, https://unsplash.com/photos/WFsNCIn8OF4
+  dr-meera: Fotos, https://unsplash.com/photos/H9lg5Noj660
+  dr-arjun: vaibhav vivian, https://unsplash.com/photos/3HIroMoyre8
+  dr-kabir: mohamad azaam, https://unsplash.com/photos/1O8CJy1A7Wo
+
+FORGE Fitness Club
+  hero: Sven Mieke, https://unsplash.com/photos/optBC2FxCfc
+  squat: Sven Mieke, https://unsplash.com/photos/jO6vBWX9h9Y
+  seated: Anastase Maragos, https://unsplash.com/photos/9dzWZQWZMdE
+  floor: Salman Sidheek, https://unsplash.com/photos/iW79tgCbiMs
+  glass: Ambitious Studio*, https://unsplash.com/photos/w7jYaN7GqyA
+  track: Mohamed Fareed, https://unsplash.com/photos/LRuCw4gGMps
+  spin: Mohamed Fareed, https://unsplash.com/photos/HLw9f3ArTAI
+  dumbbells: Jason Grant, https://unsplash.com/photos/m4Jqyv5VwqY
+  ring: Anastase Maragos, https://unsplash.com/photos/nYzdfvhrfVI
+  rack: Brett Jordan, https://unsplash.com/photos/U2q73PfHFpM
+  deadlift: Victor Freitas, https://unsplash.com/photos/nA0UDNDbxys
+  sparring: Michael Starkie, https://unsplash.com/photos/7Jc5OwXwfWw
+  chalk: Alexander Jawfox, https://unsplash.com/photos/Kl2t5U6Gkm0
+  coach-vikram: Asso Myron, https://unsplash.com/photos/nBpvOy0OC8c
+  coach-tara: Anastase Maragos, https://unsplash.com/photos/IXMERRfOhog
+  coach-imran: Frederick Shaw, https://unsplash.com/photos/0DKMNYomJfw
+  coach-leah: Colynary Media, https://unsplash.com/photos/42SZZCtFBsE
+
+Saffron & Smoke
+  hero: Perspective Studio, https://unsplash.com/photos/DUOpUlw4uLY
+  flame: Julia Vivcharyk, https://unsplash.com/photos/tUMUjTr5nq4
+  lamps: Leonardo Ziaja, https://unsplash.com/photos/Ph7Y42lXzyw
+  hall: Andreas Andreas Conrad, https://unsplash.com/photos/WcO27e7VSss
+  library: Tanja Tepavac, https://unsplash.com/photos/jSH-7IjJVsQ
+  corner: Kristina Goncharova, https://unsplash.com/photos/1XqKv4Mkmk4
+  chef: Harrison Chang, https://unsplash.com/photos/HBrSJDrSg6Y
+  pour: Shree Iyer, https://unsplash.com/photos/T14gLyoywmk
+  murgh-makhani: Raman, https://unsplash.com/photos/sqcH2q7lkvo
+  dal: Chetanya Sharma, https://unsplash.com/photos/WR13Tw8gmsA
+  dal-brass: Azmaan Baluch, https://unsplash.com/photos/tG9eGRhaSXE
+  dum-biryani: Shreyak Singh, https://unsplash.com/photos/0j4bisyPo3M
+  murgh-biryani: Mario Raj, https://unsplash.com/photos/ysmeQt1dzcw
+  paneer-tikka: Viktor Forgacs, https://unsplash.com/photos/WmKXu-bzygo
+  tandoori: Haseeb Modi, https://unsplash.com/photos/xBuqYOyCpOU
+  malai-tikka: aboodi vesakaran, https://unsplash.com/photos/HOBOuZiO0Ac
+  seekh: brahmediting, https://unsplash.com/photos/y1hsYhQVcZY
+  palak-paneer: Kanwardeep Kaur, https://unsplash.com/photos/jTv_cWxEtFs
+  paneer-makhani: Kalyani Akella, https://unsplash.com/photos/vgTntT8PmIM
+  prawn: CHUTTERSNAP, https://unsplash.com/photos/hrC65Yvp6WY
+  fish: Vinitha V, https://unsplash.com/photos/LPnJ146r9Mg
+  rogan-josh: LOLA AZIZADA, https://unsplash.com/photos/LxkWpGMEwlM
+  naan: DP Singh Bhullar, https://unsplash.com/photos/z5xPf6ThY4w
+  roti: Nancy Hann, https://unsplash.com/photos/cnktbiZJICw
+  dal-tadka: Nosh Caterers, https://unsplash.com/photos/bSnw2hGdmHo
+  sabz-biryani: Anil Sharma, https://unsplash.com/photos/seJrQGuPJKw
+  phirni: Jyoti Singh, https://unsplash.com/photos/gG7TEKvQDgc
+  lassi: Apurva Dixit, https://unsplash.com/photos/tLHVtMTPBLM
+  chai: Dilpreet Singh, https://unsplash.com/photos/TlFf1kJm_zU
+  coffee: Ayyappan  Mk, https://unsplash.com/photos/g-zMHMFV79c
+
+Fonts are used under the SIL Open Font License: Ysabeau, Hanken Grotesk, Archivo, Tiro Devanagari Hindi, Mukta.
+Icons, maps and illustrations were drawn for these sites.
