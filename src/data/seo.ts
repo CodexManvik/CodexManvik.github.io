@@ -128,7 +128,7 @@ const hirePage = (o: { path: string; title: string; description: string; name: s
           isPartOf: { "@id": `${SITE}/#website` },
           about: { "@id": `${page}#service` },
           inLanguage: o.country ? "en-IN" : "en",
-          datePublished: "2026-12-31",
+          datePublished: "2026-12-31T21:14:44+05:30",
           breadcrumb: { "@type": "BreadcrumbList", itemListElement: ([[P.name, "/"], ["Services", "/services/"], ...o.crumbs, [o.name, o.path]] as [string, string][]).map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + path })) },
         },
         { "@type": "Service", "@id": `${page}#service`, name: o.service, serviceType: o.service, url: page, provider, areaServed: o.country ? { "@type": "Country", name: o.country } : "Worldwide", offers: o.offers },
