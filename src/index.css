@@ -33,7 +33,7 @@ a{color:inherit}
 .mark:hover{transform:rotate(-12deg) scale(1.08)}
 .top nav{display:flex;gap:.3rem;background:var(--fg);padding:.3rem;border-radius:999px;transition:background .7s}
 .top nav a{color:var(--bg);text-decoration:none;font-weight:600;font-size:.92rem;padding:.5rem .9rem;border-radius:999px;min-height:2.4rem;display:flex;align-items:center;transition:background .25s,color .25s}
-.top nav a[aria-current=page]{box-shadow:inset 0 0 0 2px var(--bg)}
+.top nav a[aria-current]{box-shadow:inset 0 0 0 2px var(--bg)}
 .top nav a:hover{background:var(--bg);color:var(--fg)}
 
 .s{min-height:100svh;padding:clamp(5rem,10vw,8rem) clamp(1rem,4vw,3.5rem) clamp(3rem,6vw,5rem);position:relative}
@@ -48,7 +48,9 @@ h1{margin:0;font:900 clamp(5.5rem,24vw,23rem)/.82 var(--display);text-transform:
 .js .w{animation:rise 1.2s var(--ease) .9s both}
 .js .ln:nth-child(2) .w{animation-delay:1.02s}
 @keyframes rise{from{transform:translateY(105%)}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hero-foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2rem;align-items:end;margin-top:3rem}
+.hero .role{max-width:12ch}
 .role{margin:0;font:800 clamp(1.5rem,2.6vw,2.2rem)/1 var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--gold)}
 .intro{margin:0;max-width:52ch;font-size:clamp(1rem,1.4vw,1.2rem);color:#dcdae2}
 .cta{margin:0;display:flex;gap:.6rem;flex-wrap:wrap}
@@ -93,6 +95,21 @@ h1{margin:0;font:900 clamp(5.5rem,24vw,23rem)/.82 var(--display);text-transform:
 .jobs .r{margin:.5rem 0 0;color:var(--gold);font-weight:700}
 .jobs p.d{margin:.9rem auto 0;max-width:56ch;color:#dcdae2}
 .path h2,.about h2{text-align:center}.about h2{text-align:left}
+
+/* hire me, on the home page */
+.hire{min-height:0}
+.hire-say{font:500 clamp(1.35rem,2.5vw,2.2rem)/1.35 var(--body);max-width:46ch;margin:0 0 clamp(2.5rem,5vw,4.5rem);text-wrap:pretty}
+.hire dl{margin:0}
+.hire dl>div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.4rem 3rem;align-items:baseline;padding:1.1rem 0;border-top:1px solid var(--line)}
+.hire dl>div:last-child{border-bottom:1px solid var(--line)}
+.hire dt{font:900 clamp(2rem,4.6vw,4.4rem)/.95 var(--display);text-transform:uppercase}
+.hire dd{margin:0;max-width:52ch;color:#dcdae2}
+.hire dd a{color:var(--gold);font-weight:700;white-space:nowrap;display:inline-block;padding:.2rem 0}
+.hire-how{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem 3rem;align-items:center;margin-top:2.5rem}
+.hire-how p{margin:0;max-width:58ch}
+.hire-team{margin:2.5rem 0 0;color:var(--soft)}.hire-team a{color:var(--bone);font-weight:700}
+@media (max-width:1200px){.hire-how{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.hire dl>div{grid-template-columns:minmax(0,1fr)}}
 
 .awards{margin:3rem 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 3rem;max-width:960px;color:#dcdae2}
 .awards li{border-top:1px solid var(--line);padding-top:.7rem}

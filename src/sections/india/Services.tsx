@@ -9,6 +9,8 @@ export function IndiaServices({ onPick }: { onPick: (id: ServiceId) => void }) {
       <h2 id="services-h">Services and starting prices</h2>
       <p className="lede">Each price covers a small, clearly defined version. You get the exact scope, price and dates in writing, and nothing starts until you agree.</p>
       <p className="in-abroad">
+        Building an AI product, or adding AI to one? See <a href="/services/india/ai-ml-developer/">AI/ML development</a> and <a href="/services/india/ai-chatbot-cost/">what a chatbot costs</a>.
+        <br />
         Business outside India? <a href="/services/?region=world">See the international page, in US dollars</a>.
       </p>
       <ul className="rows">

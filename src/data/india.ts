@@ -171,5 +171,5 @@ export const FAQ: { q: string; a: string }[] = [
   { q: "I have no photos, logo or text. Can we still start?", a: "Yes. Send me what you have on WhatsApp, even rough notes and phone photos. I arrange and edit your text, and I can use licensed stock photos until you have your own. A designed logo or a photo shoot is separate." },
   { q: "Who owns the website?", a: "You do, after the final payment. The domain is registered in your name, and you get the files and the logins. If you want to move to another developer later, you can." },
   { q: "Can I make changes myself?", a: "Small text and price changes are simple if you choose the edit-it-yourself option. Otherwise send me the change, or take the monthly maintenance plan." },
-  { q: "Do you meet in person?", a: "I work online, over WhatsApp, calls and screen sharing. You see a working link early and at every stage, on your own phone." },
+  { q: "Do you meet in person?", a: "Most work happens online, over WhatsApp, calls and screen sharing, and you see a working link at every stage. I live in Ghaziabad, and I can come to your office for projects where the budget covers the time and travel." },
 ];

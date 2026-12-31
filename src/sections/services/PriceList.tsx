@@ -7,7 +7,7 @@ export function PriceList({ onQuote, onDemo }: { onQuote: (id: string) => void; 
   return (
     <section className="s work sv-list" id="services" data-theme="gold" aria-labelledby="services-h">
       <h2 id="services-h">Services and starting prices</h2>
-      <p className="lede">Prices are in US dollars, for a small and clearly defined version of each service. Your quote depends on scope, and you see it in writing before any work starts.</p>
+      <p className="lede">Prices are in US dollars, for a small and clearly defined version of each service. Your quote depends on scope, and you see it in writing before any work starts. Want a chatbot that answers from your documents? <a href="/services/rag-chatbot-developer/">See how I build RAG chatbots</a>.</p>
       <ul className="rows">
         {SERVICES.map((s) => {
           const isOpen = open === s.id;

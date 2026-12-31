@@ -1,5 +1,6 @@
 import { P } from "./content";
-import { FAQ as IN_FAQ, SERVICES as IN_SERVICES, PHONE } from "./india";
+import { COST_FAQ, DEV_FAQ, PAGES, RAG_FAQ } from "./hire";
+import { FAQ as IN_FAQ, SERVICES as IN_SERVICES, PHONE, inr, service, type ServiceId } from "./india";
 import { FAQ, SERVICES } from "./services";
 
 /** Build-time only: scripts/prerender.mjs puts this in the <head> of /services/. Built from the visible copy so the two cannot drift apart. */
@@ -108,3 +109,68 @@ export const indiaMeta = {
     ],
   },
 };
+
+/** The three hiring pages. */
+const hirePage = (o: { path: string; title: string; description: string; name: string; service: string; country?: string; crumbs: [string, string][]; faq: { q: string; a: string }[]; offers: object }) => {
+  const page = SITE + o.path;
+  const provider = { "@type": "Person", ...person, name: P.name, url: `${SITE}/`, jobTitle: "Freelance AI/ML developer", address: { "@type": "PostalAddress", addressLocality: "Ghaziabad", addressRegion: "Uttar Pradesh", addressCountry: "IN" } };
+  return {
+    title: o.title,
+    description: o.description,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": `${page}#page`,
+          url: page,
+          name: o.name,
+          isPartOf: { "@id": `${SITE}/#website` },
+          about: { "@id": `${page}#service` },
+          inLanguage: o.country ? "en-IN" : "en",
+          datePublished: "2026-12-31",
+          breadcrumb: { "@type": "BreadcrumbList", itemListElement: ([[P.name, "/"], ["Services", "/services/"], ...o.crumbs, [o.name, o.path]] as [string, string][]).map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + path })) },
+        },
+        { "@type": "Service", "@id": `${page}#service`, name: o.service, serviceType: o.service, url: page, provider, areaServed: o.country ? { "@type": "Country", name: o.country } : "Worldwide", offers: o.offers },
+        { "@type": "FAQPage", "@id": `${page}#faq`, mainEntity: o.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+      ],
+    },
+  };
+};
+const offer = (name: string, minPrice: number, priceCurrency: string) => ({ "@type": "Offer", name, priceSpecification: { "@type": "PriceSpecification", minPrice, priceCurrency } });
+const rupees = (ids: ServiceId[]) => ids.map((id) => offer(service(id).name, service(id).price, "INR"));
+const INDIA: [string, string][] = [["India", "/services/india/"]];
+
+export const developerMeta = hirePage({
+  path: PAGES.developer,
+  title: "Freelance AI/ML Developer in India for RAG, Agents & MVPs | Manvik Talwar",
+  description: "Hire Manvik Talwar, a freelance AI/ML developer in Ghaziabad, Delhi NCR, working remotely anywhere. RAG chatbots, LLM agents, automation and startup MVPs, with code you can read first.",
+  name: "Freelance AI/ML developer in India",
+  service: "Freelance AI and machine learning development",
+  country: "India",
+  crumbs: INDIA,
+  faq: DEV_FAQ,
+  offers: rupees(["chatbot", "whatsapp", "process", "dashboard"]),
+});
+export const costMeta = hirePage({
+  path: PAGES.cost,
+  title: "AI Chatbot Cost in India: Prices, Running Costs & Calculator | Manvik Talwar",
+  description: `What an AI chatbot costs in India: from ${inr(service("chatbot").price)} to build, plus monthly AI usage. A price table, a calculator with running costs, and what pushes a quote up.`,
+  name: "AI chatbot cost in India",
+  service: "AI chatbot development",
+  country: "India",
+  crumbs: INDIA,
+  faq: COST_FAQ,
+  offers: rupees(["chatbot", "whatsapp"]),
+});
+const rag = SERVICES.find((s) => s.id === "chatbots")!;
+export const ragMeta = hirePage({
+  path: PAGES.rag,
+  title: "Freelance RAG Chatbot Developer: Answers With Sources | Manvik Talwar",
+  description: `Hire a freelance RAG chatbot developer. Chatbots that answer from your documents, cite the page and admit what they do not know. Try a live demo. From $${rag.price}.`,
+  name: "RAG chatbot developer",
+  service: "RAG chatbot development",
+  crumbs: [],
+  faq: RAG_FAQ,
+  offers: offer(rag.name, rag.price, "USD"),
+});

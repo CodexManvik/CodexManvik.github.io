@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
 import App from "./App";
+import { cost, developer, rag } from "./pages/hireRoutes";
 import { loadIndia } from "./pages/IndiaRoute";
 import { loadServices } from "./pages/ServicesRoute";
 import { App as Dental } from "./sites/dental/App";
@@ -12,8 +13,8 @@ import { App as Restaurant } from "./sites/restaurant/App";
 import { site as restaurant } from "./sites/restaurant/config";
 import { themeCss, type SiteBase } from "./sites/shared/util";
 
-export { indiaMeta, servicesMeta } from "./data/seo";
-export { loadIndia, loadServices };
+export { costMeta, developerMeta, indiaMeta, ragMeta, servicesMeta } from "./data/seo";
+export const loadPages = () => Promise.all([loadServices(), loadIndia(), developer.load(), rag.load(), cost.load()]);
 
 /** Build-time only: scripts/prerender.mjs writes this HTML into dist so crawlers that skip JS still see content. */
 export function render(url: string) {

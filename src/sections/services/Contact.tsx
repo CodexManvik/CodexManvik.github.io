@@ -299,11 +299,11 @@ function QuoteForm({ service, onService }: { service: string; onService: (id: st
   );
 }
 
-export function Contact({ service, onService }: { service: string; onService: (id: string) => void }) {
+export function Contact({ service, onService, title = "Tell me what eats your week" }: { service: string; onService: (id: string) => void; title?: string }) {
   return (
     <section className="s sv-contact" id="contact" data-theme="gold" aria-labelledby="contact-h">
       <h2 id="contact-h" className="sv-big">
-        Tell me what eats your week
+        {title}
       </h2>
       <div className="sv-ways">
         <div id="book">

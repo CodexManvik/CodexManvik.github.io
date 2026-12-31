@@ -1,10 +1,10 @@
 import { useId, useState, type FormEvent } from "react";
 import { ask, HANDBOOK, QUESTIONS } from "./knowledge";
 
-export function AskDemo() {
+export function AskDemo({ first = QUESTIONS[0] }: { first?: string }) {
   const id = useId();
-  const [draft, setDraft] = useState(QUESTIONS[0]);
-  const [asked, setAsked] = useState(QUESTIONS[0]);
+  const [draft, setDraft] = useState(first);
+  const [asked, setAsked] = useState(first);
   const [view, setView] = useState(0);
   const a = ask(asked);
 

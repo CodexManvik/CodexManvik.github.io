@@ -1,0 +1,72 @@
+/* The three hiring pages. Goes on top of services.css and india.css. Every class starts with hr-. */
+.sv .hr-hero h1{font-size:clamp(3.2rem,min(8.1vw,21vh),12rem)}
+.hr-short{min-height:0}
+.sv .hr-wide{max-width:20ch}
+.hr-soon{min-height:0;padding-bottom:clamp(2.5rem,5vw,4rem)}
+
+/* seven questions, each with two replies, laid out like the chat you would have */
+.hr-ask{list-style:none;margin:0;padding:0}
+.hr-ask>li{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:1.2rem clamp(2rem,5vw,5rem);padding:clamp(1.8rem,3.6vw,3.2rem) 0;border-top:2px solid var(--fg)}
+.sv .hr-ask h3{font-size:clamp(1.9rem,3.7vw,3.5rem);font-weight:900;line-height:.95;letter-spacing:0;text-wrap:balance}
+.hr-say{margin:0 0 .9rem;padding:.9rem 1.25rem 1rem;max-width:58ch;width:fit-content}
+.hr-say b{display:block;font-size:.95rem;margin-bottom:.15rem}
+.hr-bad{border:2px solid var(--fg);border-radius:1.2rem 1.2rem 1.2rem .25rem}
+.hr-mine{background:#0e0e12;color:#f1efe9;border-radius:1.2rem 1.2rem .25rem 1.2rem;margin-left:auto}
+.hr-mine b{color:#ffb020}
+.hr-mine a{color:#ffb020;font-weight:700;display:inline-block;padding:.35rem 0 0}
+.hr-mine a:focus-visible{outline-color:#ffb020}
+.hr-copy{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;margin:1rem 0 0}
+.hr-copy span{font-weight:600}
+
+/* what I build: name, what it is, price */
+.hr-builds{margin:1.5rem 0 0}
+.hr-builds>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(9rem,auto);gap:.3rem 2.5rem;align-items:baseline;padding:1rem 0;border-top:1px solid var(--line)}
+.hr-builds dt{font:900 clamp(1.7rem,3.2vw,3rem)/.95 var(--display);text-transform:uppercase}
+.hr-builds dd{margin:0;max-width:52ch}
+.hr-builds a{color:var(--gold);font-weight:700;white-space:nowrap}
+.hr-builds .hr-price{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hr-quoted{color:var(--soft);font-weight:500}
+
+.hr-facts{margin:1.5rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem clamp(2rem,6vw,6rem);max-width:1100px}
+.hr-facts dt{font:800 1.6rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--accent);margin-bottom:.5rem}
+.hr-facts dd{margin:0;max-width:52ch}
+
+/* tables that turn into blocks on a phone */
+.hr-table{width:100%;border-collapse:collapse;margin-top:1.5rem;font-variant-numeric:tabular-nums}
+.hr-table th,.hr-table td{text-align:left;vertical-align:top;padding:1.1rem 2rem 1.1rem 0;border-top:1px solid var(--line)}
+.hr-table thead th{border-top:0;padding-bottom:.6rem;color:var(--soft);font-weight:600}
+.hr-table tbody th{font:800 clamp(1.4rem,2.1vw,1.9rem)/1.05 var(--display);text-transform:uppercase;letter-spacing:.01em;width:29%;text-wrap:balance}
+.hr-table td{max-width:40ch}
+.hr-table .hr-big{font:900 clamp(1.9rem,3vw,2.8rem)/1 var(--display);white-space:nowrap}
+.hr-table .hr-day{white-space:nowrap}
+
+@media (min-width:1000px){.hr-three ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem clamp(1.5rem,3.5vw,3.5rem)}}
+
+/* price box on the RAG page */
+.hr-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem clamp(2rem,6vw,6rem);align-items:start}
+.sv .hr-offer .sv-big{margin-bottom:.6rem}
+.hr-offer p{margin:0 0 1rem;max-width:52ch}
+.hr-offer ul{margin:.8rem 0 1.8rem;padding-left:1.1rem}.hr-offer li{margin:.4rem 0;max-width:54ch}
+
+/* the bill */
+.hr-bill{display:grid;gap:1.2rem}
+.hr-bill h3{padding-bottom:.4rem}
+.hr-bill .hr-sum{font:900 clamp(2.6rem,4.6vw,4.4rem)/.92 var(--display);font-variant-numeric:tabular-nums}
+.hr-bill .hr-sum small{font:700 1.1rem var(--body)}
+.hr-bill section{border-bottom:2px solid #0e0e12;padding-bottom:1.1rem}
+.hr-math{margin:2rem 0 0;max-width:75ch;color:var(--soft)}
+.hr-math a{color:var(--fg)}
+.sv .hr-kind span{border-radius:999px}
+.hr-note{margin:.8rem 0 0;color:var(--soft);max-width:56ch}
+
+@media (max-width:900px){
+  .hr-ask>li,.hr-facts,.hr-offer{grid-template-columns:minmax(0,1fr)}
+  .hr-builds>div{grid-template-columns:minmax(0,1fr)}
+  .hr-builds .hr-price{text-align:left}
+  .hr-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .hr-table,.hr-table tbody,.hr-table tr,.hr-table td,.hr-table tbody th{display:block;width:auto;max-width:none}
+  .hr-table tr{border-top:1px solid var(--line);padding:1.2rem 0}
+  .hr-table tbody th,.hr-table td{border:0;padding:0 0 .5rem}
+  .hr-table td[data-label]::before{content:attr(data-label);font-weight:700;margin-right:.5rem}
+  .sv .hr-hero h1{font-size:clamp(3rem,15.4vw,8rem)}
+}

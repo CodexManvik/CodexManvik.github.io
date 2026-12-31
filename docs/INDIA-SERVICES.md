@@ -12,6 +12,12 @@ Everything on `/services/india/` is in `src/data/india.ts`:
 
 The starting price on each demo is calculated from its preset, so it always matches the calculator. The four process and experience sections come from the international page (`src/data/services.ts` and `src/data/content.ts`).
 
+## The three hiring pages
+
+`/services/india/ai-ml-developer/`, `/services/rag-chatbot-developer/` and `/services/india/ai-chatbot-cost/` read their text from `src/data/hire.ts`. Their prices come from `india.ts` and `services.ts`. The chatbot calculator also uses `MODELS` (AI prices, checked 31 December 2026) and `RUPEES_PER_DOLLAR`: update both now and then, and the date in `src/pages/CostPage.tsx` with them.
+
+To add another page: a page component, `hireRoutes.ts`, `App.tsx`, `main.tsx`, `seo.ts`, `entry-server.tsx`, `prerender.mjs` and `public/sitemap.xml`.
+
 ## Who sees which page
 
 `scripts/region.js` runs first on `/services/`. If the visitor's device is set to Indian time, it opens `/services/india/` instead. This also covers every link to `/services/` from the portfolio. The India page has a link to the international one (`/services/?region=world`), and that choice is remembered until the visitor opens the India page again.

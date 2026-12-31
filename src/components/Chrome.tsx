@@ -14,8 +14,9 @@ export function SiteNav() {
   const [away, setAway] = useState(false);
   const { pathname } = useLocation();
   const home = pathname === "/";
-  const india = /^\/services\/india\/?$/.test(pathname);
-  const services = /^\/services(\/india)?\/?$/.test(pathname);
+  const india = pathname.startsWith("/services/india");
+  const services = pathname.startsWith("/services");
+  const listing = /^\/services(\/india)?\/?$/.test(pathname);
   useEffect(() => {
     // On the home page the badge stays over the hero; elsewhere it must clear the page's first line, so it leaves almost at once.
     const onScroll = () => setAway(window.scrollY > (home ? window.innerHeight * 0.5 : 24));
@@ -30,7 +31,7 @@ export function SiteNav() {
       </a>
       <nav aria-label="Sections">
         <a href="/#work">Projects</a>
-        <a href={india ? "/services/india/" : "/services/"} className="keep" aria-current={services ? "page" : undefined}>
+        <a href={india ? "/services/india/" : "/services/"} className="keep" aria-current={listing ? "page" : services ? "true" : undefined}>
           Services
         </a>
         <a href="/#path">Experience</a>
@@ -47,6 +48,9 @@ export function Footer() {
       <span>Manvik Talwar, 2026</span>
       <a href="/services/">Services</a>
       <a href="/services/india/">For Indian businesses</a>
+      <a href="/services/india/ai-ml-developer/">Hire an AI/ML developer</a>
+      <a href="/services/rag-chatbot-developer/">RAG chatbots</a>
+      <a href="/services/india/ai-chatbot-cost/">Chatbot costs</a>
       <Link to="/certifications/">All certifications</Link>
     </footer>
   );

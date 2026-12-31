@@ -4,7 +4,11 @@ import { HELLO, PHONE, WHATSAPP, wa } from "../../data/india";
 import { WaIcon } from "./WhatsApp";
 
 /** The form only writes a WhatsApp message. Nothing is stored or sent from this page. */
-export function IndiaContact() {
+export function IndiaContact({
+  title = "Tell me what takes up your day",
+  lead = "Two lines are enough. I reply with whether I can help, a rough price and how long it would take. If you do not need a website, I will tell you that too.",
+  hello = HELLO,
+}: { title?: string; lead?: string; hello?: string }) {
   const [error, setError] = useState(false);
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -21,14 +25,14 @@ export function IndiaContact() {
   return (
     <section className="s sv-contact in-contact" id="contact" data-theme="gold" aria-labelledby="contact-h">
       <h2 id="contact-h" className="sv-big">
-        Tell me what takes up your day
+        {title}
       </h2>
       <div className="sv-ways">
         <div>
-          <p className="in-lead">Two lines are enough. I reply with whether I can help, a rough price and how long it would take. If you do not need a website, I will tell you that too.</p>
+          <p className="in-lead">{lead}</p>
           <ul className="in-direct">
             <li>
-              <a href={wa(HELLO)} target="_blank" rel="noopener">
+              <a href={wa(hello)} target="_blank" rel="noopener">
                 WhatsApp {PHONE}
               </a>
             </li>
@@ -71,20 +75,20 @@ export function IndiaContact() {
 }
 
 /** Phones only, and hidden while the first screen, calculator or contact section already offers WhatsApp. */
-export function WhatsAppFloat() {
+export function WhatsAppFloat({ hello = HELLO }: { hello?: string }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const zones = ["#top", "#estimate", "#contact"].map((s) => document.querySelector(s)).filter((e): e is Element => !!e);
     const seen = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
-      setShow(seen.size === 0 && zones[2].getBoundingClientRect().top > 0);
+      setShow(seen.size === 0 && zones[zones.length - 1].getBoundingClientRect().top > 0);
     });
     zones.forEach((z) => io.observe(z));
     return () => io.disconnect();
   }, []);
   return (
-    <a className={"in-float" + (show ? " on" : "")} href={wa(HELLO)} target="_blank" rel="noopener" aria-label="Ask on WhatsApp" tabIndex={show ? undefined : -1} aria-hidden={!show}>
+    <a className={"in-float" + (show ? " on" : "")} href={wa(hello)} target="_blank" rel="noopener" aria-label="Ask on WhatsApp" tabIndex={show ? undefined : -1} aria-hidden={!show}>
       <WaIcon size={30} />
     </a>
   );

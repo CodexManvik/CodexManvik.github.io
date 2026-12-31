@@ -1,13 +1,13 @@
 // Injects server-rendered HTML into dist/ per route, so search engines and AI crawlers
 // (GPTBot, ClaudeBot, PerplexityBot don't run JS) read real content, not an empty #root.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { demoSites, indiaMeta, loadIndia, loadServices, render, servicesMeta } from '../dist-ssr/entry-server.js';
+import { costMeta, demoSites, developerMeta, indiaMeta, loadPages, ragMeta, render, servicesMeta } from '../dist-ssr/entry-server.js';
 import { demoPage } from './demo-page.mjs';
 
 const SITE = 'https://codexmanvik.github.io';
 const template = readFileSync('dist/index.html', 'utf8');
 const manifest = JSON.parse(readFileSync('dist/.vite/manifest.json', 'utf8'));
-await Promise.all([loadServices(), loadIndia()]);
+await loadPages();
 
 // Tells search engines that these two are the same offer for different countries.
 const regions = `<link rel="alternate" hreflang="en-IN" href="${SITE}/services/india/"><link rel="alternate" hreflang="x-default" href="${SITE}/services/">`;
@@ -31,6 +31,11 @@ const routes = [
     head: regions,
     chunk: 'src/pages/IndiaPage.tsx',
   },
+  ...[
+    ['/services/india/ai-ml-developer/', developerMeta, 'DeveloperPage'],
+    ['/services/india/ai-chatbot-cost/', costMeta, 'CostPage'],
+    ['/services/rag-chatbot-developer/', ragMeta, 'RagPage'],
+  ].map(([url, meta, file]) => ({ url, out: `dist${url}index.html`, ...meta, type: 'website', chunk: `src/pages/${file}.tsx` })),
   {
     url: '/certifications/',
     out: 'dist/certifications/index.html',
@@ -86,9 +91,15 @@ function page({ url, title, description, type, jsonLd, chunk, image, imageAlt, f
     .replace(/(property="og:url" content=")[^"]*/, (_, a) => a + SITE + url);
 }
 
+const seen = new Set();
 for (const r of routes) {
   mkdirSync(r.out.replace(/\/[^/]+$/, ''), { recursive: true });
-  writeFileSync(r.out, page(r));
+  const html = page(r);
+  // An address missing from App.tsx renders the home page, so two pages with one heading mean a broken route.
+  const h1 = html.match(/<h1[\s\S]*?<\/h1>/)?.[0];
+  if (!h1 || seen.has(h1)) throw new Error(`${r.url} has no heading of its own`);
+  seen.add(h1);
+  writeFileSync(r.out, html);
 }
 for (const d of demoSites) {
   const file = `dist/demos/${d.site.id}/index.html`;

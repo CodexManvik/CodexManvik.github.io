@@ -191,7 +191,7 @@ export const PROOF = {
     { title: "System Administration II, Red Hat Academy", note: "Linux servers, networking and security", href: "/certifications/Red Hat System Administration II (RH134).pdf" },
   ],
   open: [
-    { title: "Aethel", text: "A desktop AI agent for Windows that asks before it acts and can undo what it did. More than 790 tests.", href: "https://github.com/CodexManvik/Aethel" },
+    { title: "Aethel", text: "A desktop AI agent for Windows that asks before it acts and can undo what it did. More than 1,000 tests.", href: "https://github.com/CodexManvik/Aethel" },
     { title: "Agentic RAG", text: "A document assistant that checks its own citations and declines to answer when the evidence is weak.", href: "https://github.com/CodexManvik/Agentic-Rag-for-Distributed-Content" },
     { title: "Discord plugins", text: "Eighteen free plugins, a website for them, and automatic checks on every change.", href: "https://github.com/CodexManvik/discord-plugins" },
   ],
@@ -204,7 +204,7 @@ export const FAQ: { q: string; a: string }[] = [
   { q: "Who owns the source code?", a: "You do, once the final payment is made. You get the full code and the setup guide. Open-source libraries keep their own licences, and I tell you which ones I used." },
   { q: "Will you keep my information confidential?", a: "Yes. I am happy to sign your NDA before you share anything sensitive. I do not publish client work or name clients without written permission. If your data should not leave your systems, I can build with AI models that run on your own servers." },
   { q: "How do payments work?", a: "For projects up to $300, half is due before I start and half on delivery. Larger projects are split into milestones, and each one is tied to something you can see working. We agree the payment method in the quote." },
-  { q: "Do you work with clients outside India?", a: "Yes. This page is written for clients in the US, UK, Canada and Australia. I am in India, so calls usually land in your morning, or in your afternoon if you are in Australia. Between calls I work in writing, so you always have a record of what was decided." },
+  { q: "Do you work with clients outside India?", a: "Yes. I work remotely with clients anywhere, and this page is written for the US, UK, Canada and Australia. I am in Ghaziabad, India, so calls usually land in your morning, or in your afternoon if you are in Australia. Between calls I work in writing, so you always have a record of what was decided." },
   { q: "What happens after delivery?", a: "I fix bugs in the agreed scope for 14 days at no charge. After that you can book small fixes as you need them, or ask for a quote on the next version. Because you have the code and the guide, you are never locked in to me." },
   { q: "Are there running costs?", a: "Sometimes. Hosting and AI services such as OpenAI bill you directly, based on use. I estimate those costs in your quote, and I can use models that run on your own hardware if you would rather avoid a monthly bill." },
 ];

@@ -3,6 +3,7 @@ import { Footer } from "../components/Chrome";
 import { Contact } from "../sections/Contact";
 import { Experience } from "../sections/Experience";
 import { Hero } from "../sections/Hero";
+import { Hire } from "../sections/Hire";
 import { Skills } from "../sections/Skills";
 import { Work } from "../sections/Work";
 
@@ -14,6 +15,7 @@ export function HomePage() {
       <main id="main">
         <Hero />
         <Work />
+        <Hire />
         <Experience />
         <Skills />
         <Contact />

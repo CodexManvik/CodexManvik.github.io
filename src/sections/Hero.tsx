@@ -39,23 +39,24 @@ export function Hero() {
 
   return (
     <section className="s hero" id="top" data-theme="night" ref={ref}>
-      <h1 aria-label={P.name}>
+      <h1>
         <Word text={P.first} />
         <Word text="Talwar" />
+        {/* The big letters are separate elements, so the name is also here as one piece of text. */}
+        <span className="vh">{P.name}</span>
       </h1>
       <div className="hero-foot">
         <p className="role">{P.role}</p>
         <p className="intro">{P.intro}</p>
         <p className="cta">
-          <a className="pill" href="#work">
+          <a className="pill" href="#hire">
+            Hire me for a project
+          </a>
+          <a className="pill ghost" href="#work">
             See the work
           </a>
           <a className="pill ghost" href={P.resume}>
             Resume
-          </a>
-          {/* Visitors in India are sent on to /services/india/ by scripts/region.js. */}
-          <a className="pill ghost" href="/services/">
-            Hire me for a project
           </a>
         </p>
       </div>
