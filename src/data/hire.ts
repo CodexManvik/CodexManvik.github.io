@@ -138,8 +138,8 @@ export const MODELS = [
   { id: "large", label: "Larger, stronger model", name: "Claude Sonnet 5.6", input: 2, output: 10 },
 ] as const;
 export type ModelId = (typeof MODELS)[number]["id"];
-/** What one answer uses: the question, the instructions and the passages found, then the reply. */
-export const TOKENS = { input: 3000, output: 300 };
+/** What one answer uses over three AI calls (judge the evidence, write, check the sources), with the earlier chat included. */
+export const TOKENS = { input: 10000, output: 800 };
 /** Rounded from the reference rate in late December 2026. */
 export const RUPEES_PER_DOLLAR = 92;
 
@@ -191,4 +191,4 @@ export const COST_FAQ: Faq = [
 ];
 
 export interface CostPick { kind: BotKind; extras: FeatureId[]; answers: number; model: ModelId; care: boolean }
-export const COST_START: CostPick = { kind: "chatbot", extras: [], answers: 1000, model: "small", care: false };
+export const COST_START: CostPick = { kind: "chatbot", extras: [], answers: 1000, model: "large", care: false };

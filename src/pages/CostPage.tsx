@@ -73,7 +73,7 @@ function Estimator() {
                     <span>{m.label}</span>
                   </label>
                 ))}
-                <p className="hr-note">Start with the small one. Move up only if it fails your test questions.</p>
+                <p className="hr-note">Budget for the larger one. If the small one passes your test questions, you pay less.</p>
               </fieldset>
             </>
           )}
@@ -108,7 +108,7 @@ function Estimator() {
               <p>Ready in {e.time}.</p>
             </section>
             <section aria-label="Paid every month" style={{ paddingTop: "1.2rem" }}>
-              <h3>Paid every month</h3>
+              <h3>{ai ? "Every month, plus hosting" : "Every month"}</h3>
               <p className="hr-sum">
                 <Rolling value={monthly} show={inr} />
               </p>
@@ -138,7 +138,7 @@ function Estimator() {
         </div>
       </div>
       <p className="hr-math">
-        How AI usage is worked out: each answer is counted as {num(TOKENS.input)} tokens read (your question, the instructions and the passages found) and {num(TOKENS.output)} tokens written. A token is about three quarters of an English word, and Hindi usually needs more. The example prices are for {model.name}, ${model.input} per million tokens read and ${model.output} per million written, from <a href={MODEL_SOURCE}>Anthropic's price list</a> on 31 December 2026, at ₹{RUPEES_PER_DOLLAR} to the dollar and before tax. Other providers charge differently.
+        How AI usage is worked out: I count {num(TOKENS.input)} tokens read and {num(TOKENS.output)} written for each answer. That covers three AI calls (judging the evidence, writing the reply, checking the sources) and the earlier messages in the chat. Long chats and retries cost more. A token is about three quarters of an English word, and Hindi usually needs more. The example prices are for {model.name}, ${model.input} per million tokens read and ${model.output} per million written, from <a href={MODEL_SOURCE}>Anthropic's price list</a> on 31 December 2026, at ₹{RUPEES_PER_DOLLAR} to the dollar and before tax. Other providers charge differently.
       </p>
     </section>
   );
@@ -154,7 +154,7 @@ export function CostPage() {
           top="AI chatbot cost"
           out="in India"
           role="Real prices, from the person who builds it"
-          intro={`I charge from ${inr(botPrice("chatbot"))} for an AI chatbot that answers from your documents, and from ${inr(botPrice("whatsapp"))} for WhatsApp replies without AI. Running the AI costs extra. For 1,000 answers a month, that can be as little as ${inr(roundUp(usageCost("small", 1000)))} or as much as ${inr(roundUp(usageCost("large", 1000)))}, depending on the model.`}
+          intro={`I charge from ${inr(botPrice("chatbot"))} for an AI chatbot that answers from your documents, and from ${inr(botPrice("whatsapp"))} for WhatsApp replies without AI. Running the AI costs extra. For 1,000 answers a month, I would budget about ${inr(roundUp(usageCost("large", 1000)))} on a strong model, or about ${inr(roundUp(usageCost("small", 1000)))} on a small one, plus hosting.`}
         >
           <a className="pill" href="#estimate">
             Work out my cost

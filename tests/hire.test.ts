@@ -9,10 +9,10 @@ test("chatbot prices follow the India price list", () => {
   assert.deepEqual([botPrice("whatsapp"), botPrice("chatbot"), botPrice("both")], [7999, 14999, 22998]);
   for (const x of EXTRAS) assert.ok(extraPrice(x.id) > 0);
 });
-test("AI usage: 3,000 tokens in and 300 out, at the published prices", () => {
-  assert.ok(Math.abs(usageCost("small", 1000) - 0.45 * 92) < 1e-6);
-  assert.ok(Math.abs(usageCost("large", 1000) - 9 * 92) < 1e-6);
-  assert.deepEqual([roundUp(41.4), roundUp(828), roundUp(100), roundUp(0)], [42, 830, 100, 0]);
+test("AI usage: 10,000 tokens in and 800 out, at the published prices", () => {
+  assert.ok(Math.abs(usageCost("small", 1000) - 1.4 * 92) < 1e-6);
+  assert.ok(Math.abs(usageCost("large", 1000) - 28 * 92) < 1e-6);
+  assert.deepEqual([roundUp(41.4), roundUp(2576), roundUp(100), roundUp(0)], [42, 2580, 100, 0]);
 });
 test("the RAG page opens on a question the demo declines", () => {
   assert.equal(ask("What is the CEO's salary?").kind, "declined");
