@@ -13,10 +13,24 @@ export const quoteBody = (q: Quote) => {
 
 export const mailto = (subject: string, body: string) => `mailto:${P.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;
 
-/** Opens the visitor's email app without leaving the page. */
+/** Gmail's compose window in the browser, filled in. */
+export const gmail = (subject: string, body: string) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(P.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+/** Phones and tablets, where the email app is the better place to write. An iPad calls itself a Mac, but a Mac has no touch screen. */
+export const onPhone = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
+/**
+ * Opens the written email without leaving the page: the email app on a phone, Gmail in a new tab on a computer,
+ * where the default email app is often one the visitor never set up.
+ */
 export function openMail(subject: string, body: string) {
   const a = document.createElement("a");
-  a.href = mailto(subject, body);
+  if (onPhone()) a.href = mailto(subject, body);
+  else {
+    a.href = gmail(subject, body);
+    a.target = "_blank";
+    a.rel = "noopener";
+  }
   document.body.append(a);
   a.click();
   a.remove();

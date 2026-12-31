@@ -1,12 +1,13 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { P } from "../../data/content";
-import { openMail, quoteBody, quoteSubject, type Quote } from "../../data/enquiry";
+import { mailto, onPhone, openMail, quoteBody, quoteSubject, type Quote } from "../../data/enquiry";
 import { BUDGETS, calendlyUrl, formEndpoint, SERVICES, TIMELINES } from "../../data/services";
 
-/** Shown after an email has been written. It never claims the message was sent, because only the visitor's email app knows that. */
+/** Shown after an email has been written. It never claims the message was sent, because only Gmail or the visitor's email app knows that. */
 function Written({ subject, body }: { subject: string; body: string }) {
   const [copied, setCopied] = useState<"no" | "yes" | "failed">("no");
   const box = useRef<HTMLDivElement>(null);
+  const phone = onPhone(); // Safe here: this only ever renders after a click.
   useEffect(() => box.current?.focus(), []);
   const copy = async () => {
     try {
@@ -19,10 +20,17 @@ function Written({ subject, body }: { subject: string; body: string }) {
   return (
     <div className="sv-written" ref={box} tabIndex={-1} role="group" aria-label="Your message is written">
       <p>
-        <strong>Your email app should have opened. Press send there and it reaches me.</strong>
+        <strong>{phone ? "Your email app" : "Gmail"} should have opened. Press send there and it reaches me.</strong>
       </p>
       <p>
-        If nothing opened, copy the message and send it to <a href={`mailto:${P.email}`}>{P.email}</a>.
+        {phone ? (
+          "If nothing opened, copy the message and send it to "
+        ) : (
+          <>
+            Not on Gmail? <a href={mailto(subject, body)}>Use your email app instead</a>, or copy the message and send it to{" "}
+          </>
+        )}
+        <a href={`mailto:${P.email}`}>{P.email}</a>.
       </p>
       <pre tabIndex={0} aria-label="Your message">
         {body}
@@ -294,7 +302,7 @@ function QuoteForm({ service, onService }: { service: string; onService: (id: st
       <button type="submit" className="pill" disabled={state === "sending"}>
         {!formEndpoint ? "Write the email for me" : state === "sending" ? "Sending" : "Send enquiry"}
       </button>
-      {!formEndpoint && <p className="sv-small">This opens your email app with everything filled in. You can read it before you send it.</p>}
+      {!formEndpoint && <p className="sv-small">This opens Gmail, or your email app on a phone, with everything filled in. You can read it before you send it.</p>}
       {state === "failed" && (
         <div className="sv-written" role="alert">
           <p>
