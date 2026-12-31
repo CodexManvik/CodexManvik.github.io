@@ -44,7 +44,7 @@ Starting prices in USD, for a small and clearly defined version. The final price
 - Custom AI chatbots and RAG systems: from $250, usually 1 to 3 weeks
 - AI agents and workflow automation: from $300, usually 1 to 3 weeks
 - Document processing and OCR: from $200, usually 1 to 2 weeks
-- AI SaaS MVP development: from $600, usually 3 to 6 weeks
+- AI SaaS MVP development: from $1,200, usually 3 to 6 weeks
 - Backend APIs and integrations: from $150, usually 3 to 10 days
 - Business websites: from $150, usually 1 to 2 weeks
 - Python automation: from $75, usually 2 to 5 days

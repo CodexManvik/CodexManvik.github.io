@@ -64,7 +64,7 @@ export const SERVICES: Service[] = [
   {
     id: "mvp",
     name: "AI SaaS MVP development",
-    price: 600,
+    price: 1200,
     time: "3 to 6 weeks",
     problem: "You have a product idea, and you need something real to show users or investors before you spend serious money.",
     solution: "The smallest version that proves the idea: sign-in, the one feature that matters, and a live link you can share.",
