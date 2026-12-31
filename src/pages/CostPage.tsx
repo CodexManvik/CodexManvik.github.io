@@ -22,6 +22,8 @@ function Estimator() {
   const usage = ai ? roundUp(usageCost(p.model, p.answers)) : 0;
   const model = MODELS.find((m) => m.id === p.model)!;
   const monthly = usage + e.monthly;
+  const whatsapp = p.kind !== "chatbot";
+  const besides = [ai && "hosting", whatsapp && "WhatsApp charges"].filter(Boolean).join(" and ");
   const text = [
     "Hi Manvik, I used the chatbot calculator on your website.",
     "",
@@ -29,7 +31,7 @@ function Estimator() {
     p.extras.length ? `Extras: ${EXTRAS.filter((x) => p.extras.includes(x.id)).map((x) => x.label).join(", ")}` : "",
     ai ? `Answers a month: about ${num(p.answers)}` : "",
     p.care ? "Maintenance: yes" : "",
-    `Estimate shown: ${inr(e.low)} to ${inr(e.high)} to build, about ${inr(monthly)} a month`,
+    `Estimate shown: ${inr(e.low)} to ${inr(e.high)} to build${monthly ? `, about ${inr(monthly)} a month` : ""}, plus ${besides}`,
     "",
     "My business and city: ",
   ]
@@ -108,16 +110,15 @@ function Estimator() {
               <p>Ready in {e.time}.</p>
             </section>
             <section aria-label="Paid every month" style={{ paddingTop: "1.2rem" }}>
-              <h3>{ai ? "Every month, plus hosting" : "Every month"}</h3>
-              <p className="hr-sum">
-                <Rolling value={monthly} show={inr} />
-              </p>
+              <h3>{monthly ? `Every month, plus ${besides}` : "Every month"}</h3>
+              {/* Never a big zero: WhatsApp still bills for messages, and that amount is not known here. */}
+              <p className="hr-sum">{monthly ? <Rolling value={monthly} show={inr} /> : "WhatsApp charges"}</p>
               {ai && (
                 <p>
                   {p.care ? `About ${inr(usage)} of that is AI usage, paid` : "For AI usage, paid"} to the AI provider and not to me.
                 </p>
               )}
-              {!ai && <p>No AI, so no AI usage bill. WhatsApp message charges may apply.</p>}
+              {!ai && <p>There is no AI bill. Meta or your WhatsApp provider charges you directly, depending on the messages you send. I estimate that in your quote.</p>}
             </section>
           </div>
           <ul>
@@ -137,9 +138,9 @@ function Estimator() {
           <p className="in-small">An estimate, not a quote. Hosting, a domain and WhatsApp charges are not in the monthly figure.</p>
         </div>
       </div>
-      <p className="hr-math">
+      {ai && <p className="hr-math">
         How AI usage is worked out: I count {num(TOKENS.input)} tokens read and {num(TOKENS.output)} written for each answer. That covers three AI calls (judging the evidence, writing the reply, checking the sources) and the earlier messages in the chat. Long chats and retries cost more. A token is about three quarters of an English word, and Hindi usually needs more. The example prices are for {model.name}, ${model.input} per million tokens read and ${model.output} per million written, from <a href={MODEL_SOURCE}>Anthropic's price list</a> on 31 December 2026, at ₹{RUPEES_PER_DOLLAR} to the dollar and before tax. Other providers charge differently.
-      </p>
+      </p>}
     </section>
   );
 }
