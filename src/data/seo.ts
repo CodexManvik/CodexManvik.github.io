@@ -11,7 +11,7 @@ const lowest = Math.min(...SERVICES.map((s) => s.price));
 
 export const servicesMeta = {
   title: "Freelance AI Developer: Automation, Chatbots & Custom Software | Manvik Talwar",
-  description: `Hire a freelance AI developer for chatbots, workflow automation, document processing and MVPs. Fixed quotes from $${lowest} for clients in the US, UK, Canada and Australia.`,
+  description: `Hire a freelance AI developer for chatbots, workflow automation, document processing and MVPs. Fixed quotes from $${lowest} for clients in any country, working remotely.`,
   jsonLd: {
     "@context": "https://schema.org",
     "@graph": [
@@ -38,7 +38,7 @@ export const servicesMeta = {
         serviceType: "AI automation and custom software development",
         url,
         provider: person,
-        areaServed: ["United States", "United Kingdom", "Canada", "Australia"].map((name) => ({ "@type": "Country", name })),
+        areaServed: "Worldwide",
         audience: { "@type": "BusinessAudience", audienceType: "Business owners and startup founders" },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
