@@ -44,12 +44,24 @@ function CalendlyBox({ url }: { url: string }) {
     window.addEventListener("hashchange", check);
     return () => window.removeEventListener("hashchange", check);
   }, []);
+  // Calendly reports how tall each step is, so the box fits it instead of leaving empty space.
+  const [height, setHeight] = useState<number>();
+  useEffect(() => {
+    const fit = (e: MessageEvent) => {
+      if (e.origin !== "https://calendly.com" || e.data?.event !== "calendly.page_height") return;
+      const px = parseInt(e.data.payload?.height, 10);
+      if (px > 200) setHeight(Math.min(Math.max(px + 4, 420), 760)); // 4px for the border; a long list of times scrolls inside
+    };
+    window.addEventListener("message", fit);
+    return () => window.removeEventListener("message", fit);
+  }, []);
   const src = new URL(url);
-  Object.entries({ embed_type: "Inline", embed_domain: "1", primary_color: "8a5a00" }).forEach(([k, v]) => src.searchParams.set(k, v));
+  // Same cream and black as the quote form next to it.
+  Object.entries({ embed_type: "Inline", embed_domain: "1", background_color: "fff6e2", text_color: "0e0e12", primary_color: "0e0e12" }).forEach(([k, v]) => src.searchParams.set(k, v));
   return (
     <>
       {open ? (
-        <iframe className="sv-cal" src={src.href} title="Pick a time for a free 15-minute call" />
+        <iframe className="sv-cal" style={{ height }} src={src.href} title="Pick a time for a free 15-minute call" />
       ) : (
         <button type="button" className="pill" onClick={() => setOpen(true)}>
           Show available times

@@ -6,7 +6,7 @@
  * formEndpoint: a form service URL that accepts JSON, for example "https://formspree.io/f/xxxxxxxx"
  */
 export const SETTINGS: { calendlyUrl: string; formEndpoint: string } = {
-  calendlyUrl: "",
+  calendlyUrl: "https://calendly.com/manvik-talwar/30min?hide_event_type_details=1",
   formEndpoint: "",
 };
 
