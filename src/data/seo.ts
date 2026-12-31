@@ -62,8 +62,8 @@ export const servicesMeta = {
 const indiaUrl = `${SITE}/services/india/`;
 /** The same for /services/india/. The demo businesses are left out on purpose: they are fictional. */
 export const indiaMeta = {
-  title: "Website Developer & WhatsApp Automation for Small Business in India | Manvik Talwar",
-  description: `Websites from ₹${Math.min(...IN_SERVICES.filter((s) => !s.monthly).map((s) => s.price)).toLocaleString("en-IN")} for clinics, gyms, restaurants and coaching institutes in India. WhatsApp automation and chatbots too. Try three live demos and get a price.`,
+  title: "Website Developer, AI Chatbots & WhatsApp Automation in India | Manvik Talwar",
+  description: `Websites from ₹${Math.min(...IN_SERVICES.filter((s) => !s.monthly).map((s) => s.price)).toLocaleString("en-IN")} for clinics, gyms, restaurants and coaching institutes in India. AI chatbots, AI/ML development and WhatsApp automation too. Try live demos and get a price.`,
   image: `${SITE}/services/india/og.png`,
   imageAlt: "Three demo websites: a dental clinic, a gym and a restaurant",
   jsonLd: {
@@ -73,7 +73,7 @@ export const indiaMeta = {
         "@type": "WebPage",
         "@id": `${indiaUrl}#page`,
         url: indiaUrl,
-        name: "Websites and automation for Indian businesses",
+        name: "Websites, AI and automation for Indian businesses",
         isPartOf: { "@id": `${SITE}/#website` },
         about: { "@id": `${indiaUrl}#service` },
         inLanguage: "en-IN",
@@ -89,8 +89,8 @@ export const indiaMeta = {
       {
         "@type": "Service",
         "@id": `${indiaUrl}#service`,
-        name: "Website development and business automation in India",
-        serviceType: "Website development and business automation",
+        name: "Website development, AI and business automation in India",
+        serviceType: "Website development, AI development and business automation",
         url: indiaUrl,
         provider: person,
         areaServed: { "@type": "Country", name: "India" },

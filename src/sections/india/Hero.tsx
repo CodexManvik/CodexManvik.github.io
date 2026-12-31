@@ -14,9 +14,9 @@ export function IndiaHero() {
         </span>
       </h1>
       <div className="sv-pitch">
-        <p className="role">Websites and automation for Indian businesses</p>
+        <p className="role">Websites, AI and automation for Indian businesses</p>
         <p className="intro">
-          I build websites that let people check your prices, book a slot or place an order without calling you, and tools that answer the repeat questions on WhatsApp. Websites from ₹4,999, with the price in writing before we start.
+          I build websites that let people check your prices, book a slot or place an order without calling you, and AI chatbots and WhatsApp tools that answer the repeat questions. Websites from ₹4,999, with the price in writing before we start.
         </p>
         <p className="cta">
           <a className="pill in-wa" href={wa(HELLO)} target="_blank" rel="noopener">

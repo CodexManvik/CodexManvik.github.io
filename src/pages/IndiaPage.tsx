@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Footer } from "../components/Chrome";
 import { DEMOS, preset, service, type DemoId, type ServiceId } from "../data/india";
 import { useReveal, useSectionTheme } from "../hooks/motion";
+import { AiWork } from "../sections/india/AiWork";
 import { Calculator } from "../sections/india/Calculator";
 import { IndiaContact, WhatsAppFloat } from "../sections/india/Contact";
 import { IndiaHero } from "../sections/india/Hero";
@@ -11,6 +12,7 @@ import { Showcase } from "../sections/india/Showcase";
 import { Proof, Reel } from "../sections/services/Details";
 import "../services.css";
 import "../india.css";
+import "../hire.css";
 
 export function IndiaPage() {
   const [pick, setPick] = useState(() => preset("clinic"));
@@ -58,6 +60,7 @@ export function IndiaPage() {
         <IndiaServices onPick={chooseService} />
         <Calculator pick={pick} like={like} setPick={setPick} onBusiness={chooseBusiness} />
         <Showcase onPick={chooseDemo} />
+        <AiWork />
         <Industries onPick={chooseBusiness} />
         <Reel />
         <Work />
