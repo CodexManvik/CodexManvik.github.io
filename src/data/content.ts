@@ -29,10 +29,10 @@ export interface Profile {
 export const P: Profile = {
   "name": "Manvik Talwar",
   "first": "Manvik",
-  "role": "Freelance AI/ML developer",
+  "role": "AI/ML engineer",
   "location": "Ghaziabad, India",
   "school": "B.Tech CSE (AI & ML), Manipal University Jaipur, 2023 to 2027",
-  "intro": "I build RAG chatbots, LLM agents, automation and startup MVPs, with the checks that make their answers safe to rely on. I live in Ghaziabad, India, and work remotely with clients anywhere. Four internships and a Deloitte capstone are behind me.",
+  "intro": "I build RAG chatbots, LLM agents, automation and startup MVPs, with the checks that make their answers safe to rely on. I live in Ghaziabad, India, and work remotely. I am open to full-time roles from July 2027 and freelance projects now. Four internships and a Deloitte capstone are behind me.",
   "short": "Final-year student building LLM systems with measured evaluation and a human in the loop.",
   "email": "manvik.talwar@gmail.com",
   "github": "https://github.com/CodexManvik",
